@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="account_settings_general_title">Allmänna inställningar</string>
-    <string name="account_settings_general_avatar_option_monogram">Monogram</string>
+    <string name="account_settings_general_avatar_option_initials">Monogram</string>
     <string name="account_settings_general_avatar_option_image">Bild</string>
     <string name="account_settings_general_avatar_option_icon">Ikon</string>
     <string name="account_settings_general_name_title">Kontonamn</string>
@@ -12,10 +12,10 @@
     <string name="account_settings_general_avatar_description">Välj hur din kontoavatar visas.</string>
     <string name="account_settings_general_name_error_empty">Namnet kan inte vara tomt</string>
     <string name="account_settings_general_name_error_too_long">Namnet är för långt</string>
-    <string name="account_settings_general_avatar_monogram_title">Avatarmonogram</string>
-    <string name="account_settings_general_avatar_monogram_description">Monogrammet som används som din avatar.</string>
-    <string name="account_settings_general_avatar_monogram_error_empty">Monogram kan inte vara tomt</string>
-    <string name="account_settings_general_avatar_monogram_error_too_long">Monogrammet är för långt</string>
+    <string name="account_settings_general_avatar_initials_title">Avatarmonogram</string>
+    <string name="account_settings_general_avatar_initials_description">Monogrammet som används som din avatar.</string>
+    <string name="account_settings_general_avatar_initials_error_empty">Monogram kan inte vara tomt</string>
+    <string name="account_settings_general_avatar_initials_error_too_long">Monogrammet är för långt</string>
     <string name="account_settings_general_avatar_icon_title">Avatarikon</string>
     <string name="account_settings_general_avatar_icon_description">Välj en av ikonerna att använda som din avatar.</string>
     <string name="account_settings_general_avatar_image_title">Avatarbild</string>

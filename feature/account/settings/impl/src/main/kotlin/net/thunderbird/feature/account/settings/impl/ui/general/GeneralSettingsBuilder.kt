@@ -161,8 +161,8 @@ internal class GeneralSettingsBuilder(
         monogram: String,
     ): Setting = SettingValue.Text(
         id = GeneralSettingId.AVATAR_MONOGRAM,
-        title = { resources.stringResource(R.string.account_settings_general_avatar_monogram_title) },
-        description = { resources.stringResource(R.string.account_settings_general_avatar_monogram_description) },
+        title = { resources.stringResource(R.string.account_settings_general_avatar_initials_title) },
+        description = { resources.stringResource(R.string.account_settings_general_avatar_initials_description) },
         icon = { null },
         value = monogram,
         transform = { it.uppercase() },
@@ -172,11 +172,11 @@ internal class GeneralSettingsBuilder(
                 onFailure = { failure ->
                     when (failure) {
                         is ValidateMonogramError.EmptyMonogram -> resources.stringResource(
-                            R.string.account_settings_general_avatar_monogram_error_empty,
+                            R.string.account_settings_general_avatar_initials_error_empty,
                         )
 
                         is ValidateMonogramError.TooLongMonogram -> resources.stringResource(
-                            R.string.account_settings_general_avatar_monogram_error_too_long,
+                            R.string.account_settings_general_avatar_initials_error_too_long,
                         )
                     }
                 },
@@ -225,7 +225,7 @@ internal class GeneralSettingsBuilder(
         persistentListOf(
             SettingValue.SegmentedButton.SegmentedButtonOption(
                 id = AVATAR_MONOGRAM_ID,
-                title = { resources.stringResource(R.string.account_settings_general_avatar_option_monogram) },
+                title = { resources.stringResource(R.string.account_settings_general_avatar_option_initials) },
                 value = (avatar as? Avatar.Monogram) ?: Avatar.Monogram(
                     accountId = accountId,
                     value = monogramCreator.create(name, null),

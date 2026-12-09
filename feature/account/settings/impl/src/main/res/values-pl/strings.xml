@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="account_settings_general_title">Ustawienia ogólne</string>
-    <string name="account_settings_general_avatar_option_monogram">Monogram</string>
+    <string name="account_settings_general_avatar_option_initials">Monogram</string>
     <string name="account_settings_general_avatar_option_image">Obraz</string>
     <string name="account_settings_general_avatar_option_icon">Ikona</string>
     <string name="account_settings_general_name_title">Nazwa konta</string>
@@ -12,10 +12,10 @@
     <string name="account_settings_general_avatar_description">Wybierz sposób wyświetlania awatara konta.</string>
     <string name="account_settings_general_name_error_empty">Nazwa nie może być pusta</string>
     <string name="account_settings_general_name_error_too_long">Nazwa jest zbyt długa</string>
-    <string name="account_settings_general_avatar_monogram_title">Monogram awatara</string>
-    <string name="account_settings_general_avatar_monogram_description">Monogram używany jako awatar.</string>
-    <string name="account_settings_general_avatar_monogram_error_empty">Monogram nie może być pusty</string>
-    <string name="account_settings_general_avatar_monogram_error_too_long">Monogram jest zbyt długi</string>
+    <string name="account_settings_general_avatar_initials_title">Monogram awatara</string>
+    <string name="account_settings_general_avatar_initials_description">Monogram używany jako awatar.</string>
+    <string name="account_settings_general_avatar_initials_error_empty">Monogram nie może być pusty</string>
+    <string name="account_settings_general_avatar_initials_error_too_long">Monogram jest zbyt długi</string>
     <string name="account_settings_general_avatar_icon_title">Ikona awatara</string>
     <string name="account_settings_general_avatar_icon_description">Wybierz jedną z ikon, która będzie Twoim awatarem.</string>
     <string name="account_settings_general_avatar_image_description">Wybierz obraz reprezentujący konto.</string>

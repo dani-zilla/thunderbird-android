@@ -3,7 +3,7 @@
     <string name="account_settings_general_title">Roghainnean coitcheann</string>
     <string name="account_settings_general_avatar_title">Avatar</string>
     <string name="account_settings_general_avatar_description">Tagh mar a thèid avatar a’ chunntais agad a thaisbeanadh.</string>
-    <string name="account_settings_general_avatar_option_monogram">Monogram</string>
+    <string name="account_settings_general_avatar_option_initials">Monogram</string>
     <string name="account_settings_general_avatar_option_image">Dealbh</string>
     <string name="account_settings_general_avatar_option_icon">Ìomhaigheag</string>
     <string name="account_settings_general_avatar_image_title">Dealbh na pròifil</string>

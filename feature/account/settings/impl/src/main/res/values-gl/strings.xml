@@ -3,7 +3,7 @@
     <string name="account_settings_general_title">Axustes xeráis</string>
     <string name="account_settings_general_avatar_title">Avatar</string>
     <string name="account_settings_general_avatar_description">Escolle como se amosa o avatar da túa conta.</string>
-    <string name="account_settings_general_avatar_option_monogram">Iniciais</string>
+    <string name="account_settings_general_avatar_option_initials">Iniciais</string>
     <string name="account_settings_general_avatar_option_image">Imaxe</string>
     <string name="account_settings_general_avatar_option_icon">Icona</string>
     <string name="account_settings_general_avatar_image_title">Imaxe de avatar</string>
@@ -15,11 +15,11 @@
     <string name="account_settings_general_name_error_too_long">Nome longo de máis</string>
     <string name="account_settings_general_color_title">Cor da conta</string>
     <string name="account_settings_general_color_description">A cor principal desta conta que se emprega en cartafois e listados.</string>
-    <string name="account_settings_general_avatar_monogram_title">Avatar de iniciais</string>
+    <string name="account_settings_general_avatar_initials_title">Avatar de iniciais</string>
     <string name="account_settings_autodownload_message_size_label">Obter mensaxes ata</string>
-    <string name="account_settings_general_avatar_monogram_description">O monograma utilizado como o teu avatar.</string>
-    <string name="account_settings_general_avatar_monogram_error_empty">O monograma non pode estar baleiro</string>
-    <string name="account_settings_general_avatar_monogram_error_too_long">O monograma é demasiado longo</string>
+    <string name="account_settings_general_avatar_initials_description">O monograma utilizado como o teu avatar.</string>
+    <string name="account_settings_general_avatar_initials_error_empty">O monograma non pode estar baleiro</string>
+    <string name="account_settings_general_avatar_initials_error_too_long">O monograma é demasiado longo</string>
     <string name="account_settings_general_avatar_icon_title">Icona de avatar</string>
     <string name="account_settings_general_avatar_icon_description">Escolle unha das iconas para usar como o teu avatar.</string>
     <string name="account_settings_avatar_error_unsupported_format">Só se admiten imaxes JPEG.</string>

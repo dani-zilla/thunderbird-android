@@ -244,7 +244,7 @@ internal class GeneralSettingsBuilderTest {
         assertThat(textSetting.value).isEqualTo("TB")
         assertThat(
             textSetting.description(),
-        ).isEqualTo(resources.stringResource(R.string.account_settings_general_avatar_monogram_description))
+        ).isEqualTo(resources.stringResource(R.string.account_settings_general_avatar_initials_description))
     }
 
     @Test
@@ -281,7 +281,7 @@ internal class GeneralSettingsBuilderTest {
             resources.stringResource(R.string.account_settings_general_name_error_empty),
         )
         assertThat(monogramSetting.validate("TOO_LONG")).isEqualTo(
-            resources.stringResource(R.string.account_settings_general_avatar_monogram_error_too_long),
+            resources.stringResource(R.string.account_settings_general_avatar_initials_error_too_long),
         )
     }
 

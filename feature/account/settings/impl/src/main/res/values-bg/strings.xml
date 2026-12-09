@@ -2,7 +2,7 @@
 <resources>
     <string name="account_settings_general_title">Главни настройки</string>
     <string name="account_settings_general_avatar_title">Аватар</string>
-    <string name="account_settings_general_avatar_option_monogram">Монограм</string>
+    <string name="account_settings_general_avatar_option_initials">Монограм</string>
     <string name="account_settings_general_avatar_option_image">Изображение</string>
     <string name="account_settings_general_avatar_option_icon">Иконка</string>
     <string name="account_settings_general_avatar_image_title">Изображение за аватар</string>
@@ -14,5 +14,5 @@
     <string name="account_settings_general_avatar_description">Избор на визуализация на аватар.</string>
     <string name="account_settings_general_name_error_too_long">Името е много дълго</string>
     <string name="account_settings_general_color_title">Цвят на профил</string>
-    <string name="account_settings_general_avatar_monogram_title">Монограм на аватара</string>
+    <string name="account_settings_general_avatar_initials_title">Монограм на аватара</string>
 </resources>

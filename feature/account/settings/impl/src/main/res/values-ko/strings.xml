@@ -3,7 +3,7 @@
     <string name="account_settings_general_title">일반 설정</string>
     <string name="account_settings_general_avatar_title">아바타</string>
     <string name="account_settings_general_avatar_description">내 계정 아바타를 어떻게 표시할지 선택합니다.</string>
-    <string name="account_settings_general_avatar_option_monogram">모노그램</string>
+    <string name="account_settings_general_avatar_option_initials">모노그램</string>
     <string name="account_settings_general_avatar_option_image">사진</string>
     <string name="account_settings_general_avatar_option_icon">아이콘</string>
     <string name="account_settings_general_avatar_image_title">아바타 사진</string>
@@ -15,10 +15,10 @@
     <string name="account_settings_general_name_error_too_long">이름이 너무 깁니다</string>
     <string name="account_settings_general_color_title">계정 색상</string>
     <string name="account_settings_general_color_description">폴더와 계정 목록에 쓰이는 이 계정의 강조색입니다.</string>
-    <string name="account_settings_general_avatar_monogram_title">아바타 모노그램</string>
-    <string name="account_settings_general_avatar_monogram_description">아바타로 쓰이는 모노그램입니다.</string>
-    <string name="account_settings_general_avatar_monogram_error_empty">모노그램은 비워둘 수 없음</string>
-    <string name="account_settings_general_avatar_monogram_error_too_long">모노그램이 너무 긺</string>
+    <string name="account_settings_general_avatar_initials_title">아바타 모노그램</string>
+    <string name="account_settings_general_avatar_initials_description">아바타로 쓰이는 모노그램입니다.</string>
+    <string name="account_settings_general_avatar_initials_error_empty">모노그램은 비워둘 수 없음</string>
+    <string name="account_settings_general_avatar_initials_error_too_long">모노그램이 너무 긺</string>
     <string name="account_settings_general_avatar_icon_title">아바타 아이콘</string>
     <string name="account_settings_general_avatar_icon_description">아바타로 쓸 아이콘을 고릅니다.</string>
     <string name="account_settings_avatar_error_unsupported_format">JPEG 이미지만 지원합니다.</string>

@@ -3,7 +3,7 @@
     <string name="account_settings_general_title">Pengaturan Umum</string>
     <string name="account_settings_general_avatar_title">Avatar</string>
     <string name="account_settings_general_avatar_description">Pilih cara avatar akun Anda ditampilkan.</string>
-    <string name="account_settings_general_avatar_option_monogram">Monogram</string>
+    <string name="account_settings_general_avatar_option_initials">Monogram</string>
     <string name="account_settings_general_avatar_option_image">Gambar</string>
     <string name="account_settings_general_avatar_option_icon">Ikon</string>
     <string name="account_settings_general_avatar_image_title">Gambar Avatar</string>
@@ -15,10 +15,10 @@
     <string name="account_settings_general_name_error_too_long">Nama terlalu panjang</string>
     <string name="account_settings_general_color_title">Warna akun</string>
     <string name="account_settings_general_color_description">Warna aksen akun ini yang digunakan pada folder dan daftar akun.</string>
-    <string name="account_settings_general_avatar_monogram_title">Monogram Avatar</string>
-    <string name="account_settings_general_avatar_monogram_description">Monogram yang digunakan sebagai avatar Anda.</string>
-    <string name="account_settings_general_avatar_monogram_error_empty">Monogram tidak boleh kosong</string>
-    <string name="account_settings_general_avatar_monogram_error_too_long">Monogram terlalu panjang</string>
+    <string name="account_settings_general_avatar_initials_title">Monogram Avatar</string>
+    <string name="account_settings_general_avatar_initials_description">Monogram yang digunakan sebagai avatar Anda.</string>
+    <string name="account_settings_general_avatar_initials_error_empty">Monogram tidak boleh kosong</string>
+    <string name="account_settings_general_avatar_initials_error_too_long">Monogram terlalu panjang</string>
     <string name="account_settings_general_avatar_icon_title">Ikon Avatar</string>
     <string name="account_settings_general_avatar_icon_description">Pilih salah satu ikon untuk digunakan sebagai avatar Anda.</string>
     <string name="account_settings_avatar_error_unsupported_format">Hanya gambar JPEG yang didukung.</string>
