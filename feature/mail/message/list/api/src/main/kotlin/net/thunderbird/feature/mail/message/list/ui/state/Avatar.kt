@@ -13,7 +13,7 @@ sealed interface Avatar {
      *
      * @param value The string to be displayed in the monogram, e.g., "JO" for "John Doe".
      */
-    data class Monogram(val value: String) : Avatar
+    data class Initials(val value: String) : Avatar
 
     /**
      * Represents an avatar that is an image loaded from a URL.

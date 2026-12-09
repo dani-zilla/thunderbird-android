@@ -395,7 +395,7 @@ class MessageListScreenRendererTest : ComposeTest() {
             // Act - click on the avatar area (the leading/avatar section)
             onNodeWithText(
                 message.senders.avatar.let {
-                    (it as? Avatar.Monogram)?.value ?: ""
+                    (it as? Avatar.Initials)?.value ?: ""
                 },
                 useUnmergedTree = true,
             ).performClick()

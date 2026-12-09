@@ -38,7 +38,7 @@ private class MessageItemPrevParamCol : CollectionPreviewParameterProvider<Messa
             hasAttachments = false,
             selected = false,
             receivedAt = "12:34",
-            avatar = Avatar.Monogram("AV"),
+            avatar = Avatar.Initials("AV"),
             trailingElements = persistentListOf(
                 MessageItemTrailingElement.EncryptedBadge(isFavouriteHidden = false),
                 MessageItemTrailingElement.FavouriteIconButton(favourite = true),
@@ -52,7 +52,7 @@ private class MessageItemPrevParamCol : CollectionPreviewParameterProvider<Messa
             hasAttachments = true,
             selected = false,
             receivedAt = "12:34",
-            avatar = Avatar.Monogram("AV"),
+            avatar = Avatar.Initials("AV"),
             avatarColor = Color.Magenta,
         ),
         MessageItemPrevParams(

@@ -29,7 +29,7 @@ internal object MessagePreviewHelper {
         account = messageAccount,
         senders = ComposedAddressUi(
             displayName = senderName,
-            avatar = Avatar.Monogram(senderName.first().toString()),
+            avatar = Avatar.Initials(senderName.first().toString()),
             color = Color.Green,
         ),
         subject = subject,

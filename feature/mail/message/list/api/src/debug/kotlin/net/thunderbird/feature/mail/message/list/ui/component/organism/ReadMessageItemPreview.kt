@@ -34,7 +34,7 @@ private class ReadMessageItemPrevParamCol : CollectionPreviewParameterProvider<M
             favourite = false,
             threadCount = 0,
             senderAboveSubject = true,
-            avatar = Avatar.Monogram("CA"),
+            avatar = Avatar.Initials("CA"),
         ),
         MessageItemPrevParams(
             previewName = "Multiple senders threaded",
@@ -46,7 +46,7 @@ private class ReadMessageItemPrevParamCol : CollectionPreviewParameterProvider<M
             favourite = false,
             threadCount = 10,
             senderAboveSubject = true,
-            avatar = Avatar.Monogram("MT"),
+            avatar = Avatar.Initials("MT"),
         ),
         MessageItemPrevParams(
             previewName = "Threaded no excerpt",
@@ -58,7 +58,7 @@ private class ReadMessageItemPrevParamCol : CollectionPreviewParameterProvider<M
             favourite = false,
             threadCount = 100,
             senderAboveSubject = true,
-            avatar = Avatar.Monogram("MT"),
+            avatar = Avatar.Initials("MT"),
             maxExcerptLines = 0,
         ),
         MessageItemPrevParams(
@@ -71,7 +71,7 @@ private class ReadMessageItemPrevParamCol : CollectionPreviewParameterProvider<M
             favourite = false,
             threadCount = 0,
             senderAboveSubject = false,
-            avatar = Avatar.Monogram("RD"),
+            avatar = Avatar.Initials("RD"),
             avatarColor = Color.Red,
         ),
         MessageItemPrevParams(
@@ -84,7 +84,7 @@ private class ReadMessageItemPrevParamCol : CollectionPreviewParameterProvider<M
             favourite = false,
             threadCount = 1,
             senderAboveSubject = false,
-            avatar = Avatar.Monogram("BL"),
+            avatar = Avatar.Initials("BL"),
             avatarColor = Color.Blue,
         ),
         MessageItemPrevParams(

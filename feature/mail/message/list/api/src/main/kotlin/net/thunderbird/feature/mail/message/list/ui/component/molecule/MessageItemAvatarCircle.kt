@@ -61,7 +61,7 @@ fun MessageItemAvatarCircle(
                 modifier = Modifier.size(BoltTheme.sizes.iconSmall),
             )
 
-            is Avatar.Monogram -> TextTitleSmall(text = avatar.value)
+            is Avatar.Initials -> TextTitleSmall(text = avatar.value)
 
             is Avatar.Image -> RemoteImage(
                 url = avatar.url,

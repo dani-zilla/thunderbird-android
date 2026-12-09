@@ -133,7 +133,7 @@ internal fun MessageListItem.toMessageItemUi(
         avatar = when {
             !showContactPicture -> null
             showContactPicture && url != null -> Avatar.Image(url = url)
-            else -> Avatar.Monogram(monogram)
+            else -> Avatar.Initials(monogram)
         },
         color = Color(contactColor),
     ),

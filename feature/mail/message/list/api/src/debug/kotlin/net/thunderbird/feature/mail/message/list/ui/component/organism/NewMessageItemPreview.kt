@@ -34,7 +34,7 @@ private class NewMessageItemPrevParamCol : CollectionPreviewParameterProvider<Me
             favourite = false,
             threadCount = 0,
             senderAboveSubject = true,
-            avatar = Avatar.Monogram("CA"),
+            avatar = Avatar.Initials("CA"),
         ),
         MessageItemPrevParams(
             previewName = "Multiple senders threaded",
@@ -49,7 +49,7 @@ private class NewMessageItemPrevParamCol : CollectionPreviewParameterProvider<Me
             favourite = false,
             threadCount = 10,
             senderAboveSubject = true,
-            avatar = Avatar.Monogram("MT"),
+            avatar = Avatar.Initials("MT"),
         ),
         MessageItemPrevParams(
             previewName = "Threaded with attachment no avatar",

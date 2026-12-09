@@ -31,7 +31,7 @@ private fun MessageItemAvatarCirclePreview() {
             modifier = Modifier.padding(top = BoltTheme.spacings.triple),
         ) {
             MessageItemAvatarCircle(
-                avatar = Avatar.Monogram("AB"),
+                avatar = Avatar.Initials("AB"),
                 colors = MessageItemAvatarCircleDefaults.colorsFrom(BoltTheme.colors.primary),
                 onClick = {},
             )
@@ -48,7 +48,7 @@ private fun MessageItemAvatarCirclePreview() {
             Spacer(modifier = Modifier.fillMaxWidth())
             repeat(HUE_SLICES * HUE_RINGS) {
                 MessageItemAvatarCircle(
-                    avatar = Avatar.Monogram(randomizeMonogramInitials(seed = it)),
+                    avatar = Avatar.Initials(randomizeMonogramInitials(seed = it)),
                     colors = MessageItemAvatarCircleDefaults.colorsFrom(Color.randomize(it)),
                     onClick = {},
                 )
