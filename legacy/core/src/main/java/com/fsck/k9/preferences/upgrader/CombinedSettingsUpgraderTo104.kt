@@ -8,15 +8,15 @@ import com.fsck.k9.preferences.ValidatedSettings
  */
 class CombinedSettingsUpgraderTo104 : CombinedSettingsUpgrader {
     override fun upgrade(account: ValidatedSettings.Account): ValidatedSettings.Account {
-        val currentMonogram = account.settings[AVATAR_MONOGRAM_KEY] as? String
-        if (currentMonogram == null || currentMonogram == AVATAR_MONOGRAM_DEFAULT) {
+        val currentMonogram = account.settings[AVATAR_INITIALS_KEY] as? String
+        if (currentMonogram == null || currentMonogram == AVATAR_INITIALS_DEFAULT) {
             val name = account.name
             val email = account.identities.firstOrNull()?.email
             val monogram = getAvatarMonogram(name, email)
 
             if (monogram != currentMonogram) {
                 val newSettings = account.settings.toMutableMap().apply {
-                    this[AVATAR_MONOGRAM_KEY] = monogram
+                    this[AVATAR_INITIALS_KEY] = monogram
                 }
 
                 return account.copy(settings = newSettings)
@@ -32,7 +32,7 @@ class CombinedSettingsUpgraderTo104 : CombinedSettingsUpgrader {
         } else if (!email.isNullOrEmpty()) {
             composeAvatarMonogram(email)
         } else {
-            AVATAR_MONOGRAM_DEFAULT
+            AVATAR_INITIALS_DEFAULT
         }
     }
 
@@ -41,8 +41,8 @@ class CombinedSettingsUpgraderTo104 : CombinedSettingsUpgrader {
     }
 
     private companion object {
-        const val AVATAR_MONOGRAM_KEY = "avatarMonogram"
+        const val AVATAR_INITIALS_KEY = "avatarMonogram"
 
-        const val AVATAR_MONOGRAM_DEFAULT = "XX"
+        const val AVATAR_INITIALS_DEFAULT = "XX"
     }
 }

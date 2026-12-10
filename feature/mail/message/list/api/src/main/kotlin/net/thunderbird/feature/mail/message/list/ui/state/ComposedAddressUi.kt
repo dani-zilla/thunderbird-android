@@ -5,7 +5,6 @@ import androidx.compose.ui.graphics.Color
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import net.thunderbird.feature.mail.message.list.ui.state.ComposedAddressStyle.Companion.styles
 
 /**
  * Represents a composable UI representation of an email address with visual styling.
@@ -18,7 +17,7 @@ import net.thunderbird.feature.mail.message.list.ui.state.ComposedAddressStyle.C
  * @property displayNameStyles A list of style spans to apply to the display name, such as bold
  *  or regular text styling. Each style defines a range within the display name text.
  *  Defaults to an empty list.
- * @property avatar The avatar representation for the address. Can be a monogram, image, or icon.
+ * @property avatar The avatar representation for the address. Can be initials, image, or icon.
  *  `null` if no avatar should be displayed.
  * @property color An optional color associated with the address, typically used for visual
  *  theming or identification purposes. `null` if no specific color is assigned.

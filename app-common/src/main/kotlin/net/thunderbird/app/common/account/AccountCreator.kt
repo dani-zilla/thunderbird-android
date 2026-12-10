@@ -33,7 +33,7 @@ import net.thunderbird.core.common.mail.Protocols
 import net.thunderbird.core.featureflag.FeatureFlagProvider
 import net.thunderbird.core.featureflag.keys.GeneratedFeatureFlagKey
 import net.thunderbird.feature.account.AccountId
-import net.thunderbird.feature.account.avatar.AvatarMonogramCreator
+import net.thunderbird.feature.account.avatar.AvatarInitialsCreator
 import net.thunderbird.feature.account.storage.profile.AvatarDto
 import net.thunderbird.feature.account.storage.profile.AvatarTypeDto
 import net.thunderbird.feature.account.storage.profile.ProfileDto
@@ -51,7 +51,7 @@ internal class AccountCreator(
     private val messagingController: MessagingController,
     private val backendManager: BackendManager,
     private val deletePolicyProvider: DeletePolicyProvider,
-    private val avatarMonogramCreator: AvatarMonogramCreator,
+    private val avatarInitialsCreator: AvatarInitialsCreator,
     private val unifiedInboxConfigurator: UnifiedInboxConfigurator,
     private val accountDefaultsProvider: AccountDefaultsProvider,
     private val featureFlagProvider: FeatureFlagProvider,
@@ -80,8 +80,8 @@ internal class AccountCreator(
             color = accountColorPicker.pickColor(),
             avatar = AvatarDto(
                 accountId = accountId,
-                avatarType = AvatarTypeDto.MONOGRAM,
-                avatarMonogram = avatarMonogramCreator.create(
+                avatarType = AvatarTypeDto.INITIALS,
+                avatarInitials = avatarInitialsCreator.create(
                     name = account.options.accountName,
                     email = account.emailAddress,
                 ),

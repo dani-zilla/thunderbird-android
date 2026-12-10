@@ -15,7 +15,7 @@ internal fun GeneralSettingsProfileViewPreview() {
             name = "Name",
             email = "demo@example.com",
             color = Color.Green,
-            avatar = Avatar.Monogram(
+            avatar = Avatar.Initials(
                 accountId = AccountIdFactory.create(),
                 value = "N",
             ),
@@ -33,7 +33,7 @@ internal fun GeneralSettingsProfileViewWithLongTextPreview() {
                 "nisi ut aliquip ex ea commodo consequat.",
             email = "verylongemailaddress@exampledomainwithaverylongname.com",
             color = Color.Green,
-            avatar = Avatar.Monogram(
+            avatar = Avatar.Initials(
                 accountId = AccountIdFactory.create(),
                 value = "L",
             ),

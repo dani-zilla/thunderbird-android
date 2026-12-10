@@ -28,10 +28,10 @@ import net.thunderbird.feature.mail.message.list.ui.state.Avatar
  * A circular avatar component for displaying message sender information in various formats.
  *
  * This composable renders a circular container with a border and background, displaying one of three
- * avatar types: an icon, a monogram (initials), or a remote image. The avatar is clickable and supports
+ * avatar types: an icon, initials, or a remote image. The avatar is clickable and supports
  * enabled/disabled states.
  *
- * @param avatar The avatar content to display, which can be an icon, monogram, or image.
+ * @param avatar The avatar content to display, which can be an icon, initials, or image.
  * @param colors The color scheme defining the border, container, and content colors for the avatar circle.
  * @param onClick Callback invoked when the avatar is clicked.
  * @param modifier The modifier to be applied to the avatar container.

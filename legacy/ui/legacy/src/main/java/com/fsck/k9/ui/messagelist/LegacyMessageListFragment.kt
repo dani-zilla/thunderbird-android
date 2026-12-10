@@ -110,7 +110,7 @@ import net.thunderbird.core.preference.interaction.InteractionSettings
 import net.thunderbird.core.ui.theme.api.FeatureThemeProvider
 import net.thunderbird.feature.account.AccountId
 import net.thunderbird.feature.account.AccountIdFactory
-import net.thunderbird.feature.account.avatar.AvatarMonogramCreator
+import net.thunderbird.feature.account.avatar.AvatarInitialsCreator
 import net.thunderbird.feature.changelog.internal.ui.RecentChangesContract
 import net.thunderbird.feature.changelog.internal.ui.RecentChangesViewModel
 import net.thunderbird.feature.mail.folder.api.OutboxFolderManager
@@ -191,7 +191,7 @@ class LegacyMessageListFragment :
     private val actionModeCallback = ActionModeCallback()
 
     private val contactRepository: ContactRepository by inject()
-    private val avatarMonogramCreator: AvatarMonogramCreator by inject()
+    private val avatarInitialsCreator: AvatarInitialsCreator by inject()
     private val relativeDateTimeFormatter: RelativeDateTimeFormatter by inject()
 
     private val chooseFolderForMoveLauncher: ActivityResultLauncher<ChooseFolderResultContract.Input> =
@@ -427,7 +427,7 @@ class LegacyMessageListFragment :
             themeProvider = featureThemeProvider,
             featureFlagProvider = featureFlagProvider,
             contactRepository = contactRepository,
-            avatarMonogramCreator = avatarMonogramCreator,
+            avatarInitialsCreator = avatarInitialsCreator,
             formatDate = { timestamp ->
                 relativeDateTimeFormatter.formatDate(timestamp, messageListSettings.dateTimeFormat)
             },

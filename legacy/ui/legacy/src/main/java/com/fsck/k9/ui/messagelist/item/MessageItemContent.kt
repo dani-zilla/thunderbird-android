@@ -11,7 +11,7 @@ import kotlin.time.ExperimentalTime
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toPersistentList
 import net.thunderbird.core.android.common.contact.ContactRepository
-import net.thunderbird.feature.account.avatar.AvatarMonogramCreator
+import net.thunderbird.feature.account.avatar.AvatarInitialsCreator
 import net.thunderbird.feature.mail.message.list.preferences.MessageListPreferences
 import net.thunderbird.feature.mail.message.list.ui.component.config.MessageItemAccountIndicator
 import net.thunderbird.feature.mail.message.list.ui.component.organism.ReadMessageItem
@@ -31,7 +31,7 @@ internal fun MessageItemContent(
     isActive: Boolean,
     isSelected: Boolean,
     contactRepository: ContactRepository,
-    avatarMonogramCreator: AvatarMonogramCreator,
+    avatarInitialsCreator: AvatarInitialsCreator,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     onAvatarClick: () -> Unit,
@@ -46,7 +46,7 @@ internal fun MessageItemContent(
         )
     }
     val monogram by remember(item.displayName.toString(), item.displayAddress?.address) {
-        mutableStateOf(avatarMonogramCreator.create(item.displayName.toString(), item.displayAddress?.address))
+        mutableStateOf(avatarInitialsCreator.create(item.displayName.toString(), item.displayAddress?.address))
     }
 
     val messageItemUi = rememberMessageItemUi(

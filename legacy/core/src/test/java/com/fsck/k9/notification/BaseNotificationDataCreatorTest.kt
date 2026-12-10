@@ -274,8 +274,8 @@ class BaseNotificationDataCreatorTest {
                 color = color,
                 avatar = AvatarDto(
                     accountId = id,
-                    avatarType = AvatarTypeDto.MONOGRAM,
-                    avatarMonogram = "AN",
+                    avatarType = AvatarTypeDto.INITIALS,
+                    avatarInitials = "AN",
                     avatarImageUri = null,
                     avatarIconName = null,
                 ),

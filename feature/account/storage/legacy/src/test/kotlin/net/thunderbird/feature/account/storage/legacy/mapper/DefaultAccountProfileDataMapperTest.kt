@@ -69,7 +69,7 @@ class DefaultAccountProfileDataMapperTest {
             avatar: AvatarDto = AvatarDto(
                 accountId = ACCOUNT_ID,
                 avatarType = AvatarTypeDto.IMAGE,
-                avatarMonogram = null,
+                avatarInitials = null,
                 avatarImageUri = AVATAR_IMAGE_URI,
                 avatarIconName = null,
             ),

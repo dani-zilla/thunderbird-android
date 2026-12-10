@@ -48,7 +48,7 @@ private fun MessageItemAvatarCirclePreview() {
             Spacer(modifier = Modifier.fillMaxWidth())
             repeat(HUE_SLICES * HUE_RINGS) {
                 MessageItemAvatarCircle(
-                    avatar = Avatar.Initials(randomizeMonogramInitials(seed = it)),
+                    avatar = Avatar.Initials(randomizeInitials(seed = it)),
                     colors = MessageItemAvatarCircleDefaults.colorsFrom(Color.randomize(it)),
                     onClick = {},
                 )
@@ -64,8 +64,8 @@ private const val HUE_RINGS = 7
 private const val HUE_LIGHTNESS_MIN = 0.2f
 private const val HUE_LIGHTNESS_MAX = 0.7f
 
-private const val MONOGRAM_FIRST_LETTER_MULTIPLIER = 7
-private const val MONOGRAM_SECOND_LETTER_MULTIPLIER = 13
+private const val INITIALS_FIRST_LETTER_MULTIPLIER = 7
+private const val INITIALS_SECOND_LETTER_MULTIPLIER = 13
 private const val ALPHABET_SIZE = 26
 
 private fun Color.Companion.randomize(seed: Int): Color {
@@ -78,6 +78,6 @@ private fun Color.Companion.randomize(seed: Int): Color {
     )
 }
 
-private fun randomizeMonogramInitials(seed: Int) =
-    "${('A' + (seed * MONOGRAM_FIRST_LETTER_MULTIPLIER) % ALPHABET_SIZE)}" +
-        "${('A' + (seed * MONOGRAM_SECOND_LETTER_MULTIPLIER) % ALPHABET_SIZE)}"
+private fun randomizeInitials(seed: Int) =
+    "${('A' + (seed * INITIALS_FIRST_LETTER_MULTIPLIER) % ALPHABET_SIZE)}" +
+        "${('A' + (seed * INITIALS_SECOND_LETTER_MULTIPLIER) % ALPHABET_SIZE)}"

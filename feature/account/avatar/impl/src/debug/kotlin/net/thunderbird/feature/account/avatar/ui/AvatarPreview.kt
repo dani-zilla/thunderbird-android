@@ -17,7 +17,7 @@ import net.thunderbird.feature.account.avatar.AvatarIconCatalog
 internal fun AvatarPreview() {
     AvatarPreviewSetup {
         Avatar(
-            avatar = Avatar.Monogram(
+            avatar = Avatar.Initials(
                 accountId = AccountIdFactory.create(),
                 value = "AB",
             ),
@@ -32,7 +32,7 @@ internal fun AvatarPreview() {
 internal fun AvatarSelectedPreview() {
     AvatarPreviewSetup {
         Avatar(
-            avatar = Avatar.Monogram(
+            avatar = Avatar.Initials(
                 accountId = AccountIdFactory.create(),
                 value = "AB",
             ),

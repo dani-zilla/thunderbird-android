@@ -34,7 +34,7 @@ internal object FakeData {
         name = DISPLAY_NAME,
         email = EMAIL_ADDRESS,
         color = Color.Red.toArgb(),
-        avatar = Avatar.Monogram(
+        avatar = Avatar.Initials(
             accountId = ACCOUNT_ID,
             value = "AC",
         ),
@@ -147,7 +147,7 @@ internal object FakeData {
                 name = "job@example.com",
                 email = "job@example.com",
                 color = Color.Green.toArgb(),
-                avatar = Avatar.Monogram(
+                avatar = Avatar.Initials(
                     accountId = id1,
                     value = "JD",
                 ),
@@ -161,7 +161,7 @@ internal object FakeData {
                 name = "Jodie Doe",
                 email = "jodie@example.com",
                 color = Color.Red.toArgb(),
-                avatar = Avatar.Monogram(
+                avatar = Avatar.Initials(
                     accountId = id2,
                     value = "JO",
                 ),
@@ -175,7 +175,7 @@ internal object FakeData {
                 name = "John Doe",
                 email = "john@example.com",
                 color = Color.Cyan.toArgb(),
-                avatar = Avatar.Monogram(
+                avatar = Avatar.Initials(
                     accountId = id3,
                     value = "J",
                 ),

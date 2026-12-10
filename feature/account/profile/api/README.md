@@ -26,7 +26,7 @@ val updated = AccountProfile(
     id = accountId,
     name = "Alice",
     color = 0xFFAA66,
-    avatar = AccountProfile.Avatar.Monogram("A") // or other supported avatar types
+    avatar = AccountProfile.Avatar.Initials("A") // or other supported avatar types
 )
 
 repo.update(updated)

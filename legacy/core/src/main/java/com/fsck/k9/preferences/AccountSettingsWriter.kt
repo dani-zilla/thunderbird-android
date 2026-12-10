@@ -9,7 +9,6 @@ import com.fsck.k9.mailstore.SpecialLocalFoldersCreator
 import java.io.File
 import java.io.IOException
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 import net.thunderbird.components.core.logging.Logger
 import net.thunderbird.core.android.account.AccountDefaultsProvider.Companion.UNASSIGNED_ACCOUNT_NUMBER
 import net.thunderbird.core.android.account.DeletePolicy
@@ -23,7 +22,6 @@ import net.thunderbird.core.android.account.QuoteStyle
 import net.thunderbird.core.android.account.ShowPictures
 import net.thunderbird.core.android.account.SortType
 import net.thunderbird.core.preference.GeneralSettingsManager
-import net.thunderbird.core.preference.storage.StorageEditor
 import net.thunderbird.core.preference.storage.StorageProvider
 import net.thunderbird.feature.account.AccountId
 import net.thunderbird.feature.account.AccountIdFactory
@@ -119,8 +117,8 @@ internal class AccountSettingsWriter(
         }
         val avatar = AvatarDto(
             accountId = accountId,
-            avatarType = settings.enum("avatarType", AvatarTypeDto.MONOGRAM),
-            avatarMonogram = string("avatarMonogram"),
+            avatarType = settings.enum("avatarType", AvatarTypeDto.INITIALS),
+            avatarInitials = string("avatarMonogram"),
             avatarImageUri = avatarImageUri ?: string("avatarImageUri"),
             avatarIconName = string("avatarIconName"),
         )

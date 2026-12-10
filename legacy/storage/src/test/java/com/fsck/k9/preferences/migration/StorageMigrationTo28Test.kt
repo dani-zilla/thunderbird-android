@@ -35,8 +35,8 @@ class StorageMigrationTo28Test {
 
         migration.ensureAvatarSet()
 
-        assertAvatarType(accountUuid, AvatarTypeDto.MONOGRAM)
-        assertAvatarMonogram(accountUuid, "AB")
+        assertAvatarType(accountUuid, AvatarTypeDto.INITIALS)
+        assertAvatarInitials(accountUuid, "AB")
     }
 
     @Test
@@ -54,9 +54,9 @@ class StorageMigrationTo28Test {
     }
 
     @Test
-    fun `avatar monogram should be set for accounts with MONOGRAM avatar type and no monogram`() {
+    fun `avatar initials should be set for accounts with INITIALS avatar type and no initials`() {
         val accountUuid = createAccount(
-            "avatarType" to AvatarTypeDto.MONOGRAM.name,
+            "avatarType" to AvatarTypeDto.INITIALS.name,
             "avatarMonogram" to null,
             "name.0" to "John Doe",
             "email.0" to "test@example.com",
@@ -65,14 +65,14 @@ class StorageMigrationTo28Test {
 
         migration.ensureAvatarSet()
 
-        assertAvatarType(accountUuid, AvatarTypeDto.MONOGRAM)
-        assertAvatarMonogram(accountUuid, "JO")
+        assertAvatarType(accountUuid, AvatarTypeDto.INITIALS)
+        assertAvatarInitials(accountUuid, "JO")
     }
 
     @Test
-    fun `avatar monogram should be added for accounts with no monogram and name but email`() {
+    fun `avatar initials should be added for accounts with no initials and name but email`() {
         val accountUuid = createAccount(
-            "avatarType" to AvatarTypeDto.MONOGRAM.name,
+            "avatarType" to AvatarTypeDto.INITIALS.name,
             "avatarMonogram" to null,
             "name.0" to null,
             "email.0" to "test@example.com",
@@ -81,14 +81,14 @@ class StorageMigrationTo28Test {
 
         migration.ensureAvatarSet()
 
-        assertAvatarType(accountUuid, AvatarTypeDto.MONOGRAM)
-        assertAvatarMonogram(accountUuid, "TE")
+        assertAvatarType(accountUuid, AvatarTypeDto.INITIALS)
+        assertAvatarInitials(accountUuid, "TE")
     }
 
     @Test
-    fun `avatar monogram should be added for accounts with MONOGRAM avatar type and no monogram, name and email`() {
+    fun `avatar initials should be added for accounts with INITIALS avatar type and no initials, name and email`() {
         val accountUuid = createAccount(
-            "avatarType" to AvatarTypeDto.MONOGRAM.name,
+            "avatarType" to AvatarTypeDto.INITIALS.name,
             "avatarMonogram" to null,
             "name.0" to null,
             "email.0" to null,
@@ -97,12 +97,12 @@ class StorageMigrationTo28Test {
 
         migration.ensureAvatarSet()
 
-        assertAvatarType(accountUuid, AvatarTypeDto.MONOGRAM)
-        assertAvatarMonogram(accountUuid, "XX")
+        assertAvatarType(accountUuid, AvatarTypeDto.INITIALS)
+        assertAvatarInitials(accountUuid, "XX")
     }
 
     @Test
-    fun `avatar type and monogram should be set for accounts with missing avatar type and monogram`() {
+    fun `avatar type and initials should be set for accounts with missing avatar type and initials`() {
         val accountUuid = createAccount(
             "avatarType" to null,
             "avatarMonogram" to null,
@@ -114,8 +114,8 @@ class StorageMigrationTo28Test {
 
         migration.ensureAvatarSet()
 
-        assertAvatarType(accountUuid, AvatarTypeDto.MONOGRAM)
-        assertAvatarMonogram(accountUuid, "JO")
+        assertAvatarType(accountUuid, AvatarTypeDto.INITIALS)
+        assertAvatarInitials(accountUuid, "JO")
     }
 
     private fun assertAvatarType(
@@ -126,12 +126,12 @@ class StorageMigrationTo28Test {
             .key("$accountUuid.avatarType").isEqualTo(expectedAvatarType.name)
     }
 
-    private fun assertAvatarMonogram(
+    private fun assertAvatarInitials(
         accountUuid: String,
-        expectedMonogram: String,
+        expectedInitials: String,
     ) {
         assertThat(migrationHelper.readAllValues(database))
-            .key("$accountUuid.avatarMonogram").isEqualTo(expectedMonogram)
+            .key("$accountUuid.avatarMonogram").isEqualTo(expectedInitials)
     }
 
     private fun writeAccountUuids(vararg accounts: String) {

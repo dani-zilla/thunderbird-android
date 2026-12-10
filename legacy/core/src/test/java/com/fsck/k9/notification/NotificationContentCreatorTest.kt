@@ -179,8 +179,8 @@ class NotificationContentCreatorTest : RobolectricTest() {
                 color = -1,
                 avatar = AvatarDto(
                     accountId = accountId,
-                    avatarType = AvatarTypeDto.MONOGRAM,
-                    avatarMonogram = "TA",
+                    avatarType = AvatarTypeDto.INITIALS,
+                    avatarInitials = "TA",
                     avatarImageUri = null,
                     avatarIconName = null,
                 ),

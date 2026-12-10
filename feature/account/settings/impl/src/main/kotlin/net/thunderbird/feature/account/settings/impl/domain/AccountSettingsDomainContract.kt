@@ -70,8 +70,8 @@ internal interface AccountSettingsDomainContract {
             operator fun invoke(name: String): Outcome<Unit, ValidateAccountNameError>
         }
 
-        fun interface ValidateAvatarMonogram {
-            operator fun invoke(monogram: String): Outcome<Unit, ValidateMonogramError>
+        fun interface ValidateAvatarInitials {
+            operator fun invoke(initials: String): Outcome<Unit, ValidateInitialsError>
         }
     }
 
@@ -142,8 +142,8 @@ internal interface AccountSettingsDomainContract {
         data object TooLongName : ValidateAccountNameError
     }
 
-    sealed interface ValidateMonogramError : ValidationError {
-        data object EmptyMonogram : ValidateMonogramError
-        data object TooLongMonogram : ValidateMonogramError
+    sealed interface ValidateInitialsError : ValidationError {
+        data object EmptyInitials : ValidateInitialsError
+        data object TooLongInitials : ValidateInitialsError
     }
 }

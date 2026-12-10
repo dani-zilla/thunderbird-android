@@ -29,11 +29,11 @@ class StorageMigrationTo28(
         val avatarMonogram = readAvatarMonogram(accountUuid)
 
         if (avatarType.isEmpty()) {
-            avatarType = AvatarTypeDto.MONOGRAM.name
+            avatarType = AvatarTypeDto.INITIALS.name
             insertAvatarType(accountUuid, avatarType)
         }
 
-        if (avatarType == AvatarTypeDto.MONOGRAM.name && avatarMonogram.isEmpty()) {
+        if (avatarType == AvatarTypeDto.INITIALS.name && avatarMonogram.isEmpty()) {
             val monogram = generateAvatarMonogram(accountUuid)
             insertAvatarMonogram(accountUuid, monogram)
         }
@@ -51,7 +51,7 @@ class StorageMigrationTo28(
         } else if (email != null && email.isNotEmpty()) {
             composeAvatarMonogram(email)
         } else {
-            AVATAR_MONOGRAM_DEFAULT
+            AVATAR_INITIALS_DEFAULT
         }
     }
 
@@ -64,7 +64,7 @@ class StorageMigrationTo28(
     }
 
     private fun readAvatarMonogram(accountUuid: String): String {
-        return migrationsHelper.readValue(db, "$accountUuid.$AVATAR_MONOGRAM_KEY") ?: ""
+        return migrationsHelper.readValue(db, "$accountUuid.$AVATAR_INITIALS_KEY") ?: ""
     }
 
     private fun readName(accountUuid: String): String {
@@ -80,15 +80,15 @@ class StorageMigrationTo28(
     }
 
     private fun insertAvatarMonogram(accountUuid: String, monogram: String) {
-        migrationsHelper.insertValue(db, "$accountUuid.$AVATAR_MONOGRAM_KEY", monogram)
+        migrationsHelper.insertValue(db, "$accountUuid.$AVATAR_INITIALS_KEY", monogram)
     }
 
     private companion object {
         const val NAME_KEY = "name.0"
         const val EMAIL_KEY = "email.0"
         const val AVATAR_TYPE_KEY = "avatarType"
-        const val AVATAR_MONOGRAM_KEY = "avatarMonogram"
+        const val AVATAR_INITIALS_KEY = "avatarMonogram"
 
-        private const val AVATAR_MONOGRAM_DEFAULT = "XX"
+        private const val AVATAR_INITIALS_DEFAULT = "XX"
     }
 }

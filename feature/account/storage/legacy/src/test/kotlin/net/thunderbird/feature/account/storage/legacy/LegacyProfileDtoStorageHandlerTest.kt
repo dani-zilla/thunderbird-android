@@ -31,7 +31,7 @@ class LegacyProfileDtoStorageHandlerTest {
         assertThat(result.name).isEqualTo(NAME)
         assertThat(result.color).isEqualTo(COLOR)
         assertThat(result.avatar.avatarType).isEqualTo(AvatarTypeDto.IMAGE)
-        assertThat(result.avatar.avatarMonogram).isEqualTo(null)
+        assertThat(result.avatar.avatarInitials).isEqualTo(null)
         assertThat(result.avatar.avatarImageUri).isEqualTo(AVATAR_IMAGE_URI)
         assertThat(result.avatar.avatarIconName).isEqualTo(null)
     }
@@ -81,7 +81,7 @@ class LegacyProfileDtoStorageHandlerTest {
             avatar = AvatarDto(
                 accountId = accountId,
                 avatarType = AvatarTypeDto.IMAGE,
-                avatarMonogram = null,
+                avatarInitials = null,
                 avatarImageUri = AVATAR_IMAGE_URI,
                 avatarIconName = null,
             ),

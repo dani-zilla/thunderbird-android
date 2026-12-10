@@ -122,7 +122,7 @@ class DefaultAccountProfileLocalDataSourceTest {
                     avatar = AvatarDto(
                         accountId = id,
                         avatarType = AvatarTypeDto.ICON,
-                        avatarMonogram = null,
+                        avatarInitials = null,
                         avatarImageUri = null,
                         avatarIconName = "star",
                     ),

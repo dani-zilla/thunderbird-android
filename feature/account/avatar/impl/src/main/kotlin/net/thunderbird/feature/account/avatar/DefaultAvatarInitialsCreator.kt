@@ -10,7 +10,7 @@ import net.thunderbird.core.common.text.GraphemeClusters
  * multi-code-point characters such as emoji (including ZWJ sequences like 🐦‍🔥) are kept intact
  * instead of being split into their individual code points.
  */
-class DefaultAvatarMonogramCreator : AvatarMonogramCreator {
+class DefaultAvatarInitialsCreator : AvatarInitialsCreator {
     override fun create(name: String?, email: String?): String {
         return if (!name.isNullOrBlank()) {
             composeAvatarMonogram(name)

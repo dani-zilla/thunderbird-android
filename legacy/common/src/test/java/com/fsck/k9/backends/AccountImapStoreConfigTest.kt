@@ -77,8 +77,8 @@ class AccountImapStoreConfigTest {
                 color = -1,
                 avatar = AvatarDto(
                     accountId = accountId,
-                    avatarType = AvatarTypeDto.MONOGRAM,
-                    avatarMonogram = "AC",
+                    avatarType = AvatarTypeDto.INITIALS,
+                    avatarInitials = "AC",
                     avatarImageUri = null,
                     avatarIconName = null,
                 ),

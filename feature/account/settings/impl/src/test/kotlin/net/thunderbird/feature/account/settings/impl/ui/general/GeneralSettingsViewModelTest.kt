@@ -64,7 +64,7 @@ class GeneralSettingsViewModelTest {
             id = accountId,
             name = "John",
             color = 0xFF0000,
-            avatar = Avatar.Monogram(
+            avatar = Avatar.Initials(
                 accountId = accountId,
                 value = "J",
             ),
@@ -123,7 +123,7 @@ class GeneralSettingsViewModelTest {
         )
 
         generalSettingsRobot(accountId, initialState) {
-            val newAvatar = Avatar.Monogram(
+            val newAvatar = Avatar.Initials(
                 accountId = accountId,
                 value = "A",
             )

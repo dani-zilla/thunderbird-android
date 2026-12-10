@@ -16,7 +16,7 @@ import net.thunderbird.feature.account.settings.impl.domain.usecase.UpdateReadEm
 import net.thunderbird.feature.account.settings.impl.domain.usecase.UpdateSearchSettings
 import net.thunderbird.feature.account.settings.impl.domain.usecase.UpdateSendingMailSettings
 import net.thunderbird.feature.account.settings.impl.domain.usecase.ValidateAccountName
-import net.thunderbird.feature.account.settings.impl.domain.usecase.ValidateAvatarMonogram
+import net.thunderbird.feature.account.settings.impl.domain.usecase.ValidateAvatarInitials
 import net.thunderbird.feature.account.settings.impl.ui.fetchingMail.FetchingMailSettingsBuilder
 import net.thunderbird.feature.account.settings.impl.ui.fetchingMail.FetchingMailSettingsContract
 import net.thunderbird.feature.account.settings.impl.ui.fetchingMail.FetchingMailSettingsOptionsMapper
@@ -103,7 +103,7 @@ val featureAccountSettingsDiModule = module {
     factory<GeneralSettingsContract.Validator> {
         GeneralSettingsValidator(
             accountNameValidator = ValidateAccountName(),
-            avatarMonogramValidator = ValidateAvatarMonogram(),
+            avatarMonogramValidator = ValidateAvatarInitials(),
         )
     }
 
@@ -111,7 +111,7 @@ val featureAccountSettingsDiModule = module {
         GeneralSettingsBuilder(
             resources = get<StringsResourceManager>(),
             accountColors = get<ImmutableList<Int>>(named("AccountColors")),
-            monogramCreator = get(),
+            initialsCreator = get(),
             validator = get(),
             featureFlagProvider = get(),
             iconCatalog = get(),

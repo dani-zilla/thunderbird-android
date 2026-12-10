@@ -17,11 +17,8 @@ import com.fsck.k9.mail.AuthType
 import com.fsck.k9.mail.ConnectionSecurity
 import com.fsck.k9.mail.ServerSettings
 import kotlin.test.Test
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOf
 import net.thunderbird.core.android.account.Identity
 import net.thunderbird.core.android.account.LegacyAccount
-import net.thunderbird.core.android.account.LegacyAccountManager
 import net.thunderbird.core.android.account.fake.FakeLegacyAccountManager
 import net.thunderbird.core.android.testing.RobolectricTest
 import net.thunderbird.feature.account.AccountId
@@ -376,8 +373,8 @@ class NotificationDataStoreTest : RobolectricTest() {
                     color = -1,
                     avatar = AvatarDto(
                         accountId = id,
-                        avatarType = AvatarTypeDto.MONOGRAM,
-                        avatarMonogram = "TA",
+                        avatarType = AvatarTypeDto.INITIALS,
+                        avatarInitials = "TA",
                         avatarImageUri = null,
                         avatarIconName = null,
                     ),

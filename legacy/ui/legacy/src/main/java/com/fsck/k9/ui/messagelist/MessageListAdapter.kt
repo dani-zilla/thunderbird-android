@@ -24,7 +24,7 @@ import net.thunderbird.core.featureflag.FeatureFlagProvider
 import net.thunderbird.core.featureflag.FeatureFlagResult
 import net.thunderbird.core.featureflag.keys.GeneratedFeatureFlagKey
 import net.thunderbird.core.ui.theme.api.FeatureThemeProvider
-import net.thunderbird.feature.account.avatar.AvatarMonogramCreator
+import net.thunderbird.feature.account.avatar.AvatarInitialsCreator
 import net.thunderbird.feature.notification.api.content.InAppNotification
 import net.thunderbird.feature.notification.api.ui.action.NotificationAction
 
@@ -46,7 +46,7 @@ class MessageListAdapter internal constructor(
     private val themeProvider: FeatureThemeProvider,
     private val featureFlagProvider: FeatureFlagProvider,
     private val contactRepository: ContactRepository,
-    private val avatarMonogramCreator: AvatarMonogramCreator,
+    private val avatarInitialsCreator: AvatarInitialsCreator,
     private val formatDate: (Long) -> String,
 ) : RecyclerView.Adapter<MessageListViewHolder>() {
 
@@ -253,7 +253,7 @@ class MessageListAdapter internal constructor(
             context = parent.context,
             themeProvider = themeProvider,
             contactRepository = contactRepository,
-            avatarMonogramCreator = avatarMonogramCreator,
+            avatarInitialsCreator = avatarInitialsCreator,
             onClick = { listItemListener.onMessageClicked(it) },
             onLongClick = { listItemListener.onToggleMessageSelection(it) },
             onFavouriteClick = { listItemListener.onToggleMessageFlag(it) },

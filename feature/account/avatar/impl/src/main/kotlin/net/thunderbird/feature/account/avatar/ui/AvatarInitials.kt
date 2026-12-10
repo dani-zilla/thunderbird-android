@@ -9,14 +9,14 @@ import net.thunderbird.components.ui.bolt.atom.text.TextTitleMedium
 /**
  * Composable function to display a monogram avatar.
  *
- * @param monogram The monogram text to display.
+ * @param initials The monogram text to display.
  * @param color The background color of the avatar.
  * @param size The size of the avatar.
  * @param modifier The modifier to be applied to the avatar.
  */
 @Composable
-internal fun AvatarMonogram(
-    monogram: String,
+internal fun AvatarInitials(
+    initials: String,
     color: Color,
     size: AvatarSize,
     modifier: Modifier = Modifier,
@@ -24,7 +24,7 @@ internal fun AvatarMonogram(
     when (size) {
         AvatarSize.MEDIUM -> {
             TextTitleMedium(
-                text = monogram.uppercase(),
+                text = initials.uppercase(),
                 color = color,
                 modifier = modifier,
             )
@@ -32,7 +32,7 @@ internal fun AvatarMonogram(
 
         AvatarSize.LARGE -> {
             TextTitleLarge(
-                text = monogram.uppercase(),
+                text = initials.uppercase(),
                 color = color,
                 modifier = modifier,
             )

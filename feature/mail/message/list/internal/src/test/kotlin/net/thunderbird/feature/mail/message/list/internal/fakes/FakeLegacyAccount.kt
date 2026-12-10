@@ -29,8 +29,8 @@ fun FakeLegacyAccount(
         color = -1,
         avatar = AvatarDto(
             accountId = id,
-            avatarType = AvatarTypeDto.MONOGRAM,
-            avatarMonogram = "FA",
+            avatarType = AvatarTypeDto.INITIALS,
+            avatarInitials = "FA",
             avatarImageUri = null,
             avatarIconName = null,
         ),

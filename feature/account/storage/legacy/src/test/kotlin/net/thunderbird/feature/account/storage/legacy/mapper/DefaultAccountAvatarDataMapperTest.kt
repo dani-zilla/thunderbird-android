@@ -27,7 +27,7 @@ class DefaultAccountAvatarDataMapperTest {
 
             // Assert
             when (result) {
-                is Avatar.Monogram -> assertDomainMonogram(result, expected)
+                is Avatar.Initials -> assertDomainMonogram(result, expected)
                 is Avatar.Image -> assertDomainImage(result, expected)
                 is Avatar.Icon -> assertDomainIcon(result, expected)
             }
@@ -43,7 +43,7 @@ class DefaultAccountAvatarDataMapperTest {
             val dto = AvatarDto(
                 accountId = ACCOUNT_ID,
                 avatarType = type,
-                avatarMonogram = null,
+                avatarInitials = null,
                 avatarImageUri = null,
                 avatarIconName = null,
             )
@@ -52,7 +52,7 @@ class DefaultAccountAvatarDataMapperTest {
             val result = testSubject.toDomain(dto)
 
             // Assert
-            assertDomainMonogram(result, Avatar.Monogram(accountId = ACCOUNT_ID, value = "XX"))
+            assertDomainMonogram(result, Avatar.Initials(accountId = ACCOUNT_ID, value = "XX"))
         }
     }
 
@@ -70,7 +70,7 @@ class DefaultAccountAvatarDataMapperTest {
 
             // Assert
             when (result.avatarType) {
-                AvatarTypeDto.MONOGRAM -> assertDtoMonogram(result, expected)
+                AvatarTypeDto.INITIALS -> assertDtoMonogram(result, expected)
                 AvatarTypeDto.IMAGE -> assertDtoImage(result, expected)
                 AvatarTypeDto.ICON -> assertDtoIcon(result, expected)
             }
@@ -78,7 +78,7 @@ class DefaultAccountAvatarDataMapperTest {
     }
 
     private fun assertDomainMonogram(actual: Avatar, expected: Avatar) {
-        require(expected is Avatar.Monogram) { "Expected Avatar to be of type Monogram" }
+        require(expected is Avatar.Initials) { "Expected Avatar to be of type Monogram" }
         assertThat(actual).isEqualTo(expected)
     }
 
@@ -93,22 +93,22 @@ class DefaultAccountAvatarDataMapperTest {
     }
 
     private fun assertDtoMonogram(actual: AvatarDto, expected: AvatarDto) {
-        assertThat(actual.avatarType).isEqualTo(AvatarTypeDto.MONOGRAM)
-        assertThat(actual.avatarMonogram).isEqualTo(expected.avatarMonogram)
+        assertThat(actual.avatarType).isEqualTo(AvatarTypeDto.INITIALS)
+        assertThat(actual.avatarInitials).isEqualTo(expected.avatarInitials)
         assertThat(actual.avatarImageUri).isNull()
         assertThat(actual.avatarIconName).isNull()
     }
 
     private fun assertDtoImage(actual: AvatarDto, expected: AvatarDto) {
         assertThat(actual.avatarType).isEqualTo(AvatarTypeDto.IMAGE)
-        assertThat(actual.avatarMonogram).isNull()
+        assertThat(actual.avatarInitials).isNull()
         assertThat(actual.avatarImageUri).isEqualTo(expected.avatarImageUri)
         assertThat(actual.avatarIconName).isNull()
     }
 
     private fun assertDtoIcon(actual: AvatarDto, expected: AvatarDto) {
         assertThat(actual.avatarType).isEqualTo(AvatarTypeDto.ICON)
-        assertThat(actual.avatarMonogram).isNull()
+        assertThat(actual.avatarInitials).isNull()
         assertThat(actual.avatarImageUri).isNull()
         assertThat(actual.avatarIconName).isEqualTo(expected.avatarIconName)
     }
@@ -123,18 +123,18 @@ class DefaultAccountAvatarDataMapperTest {
             TestCase(
                 AvatarDto(
                     accountId = ACCOUNT_ID,
-                    avatarType = AvatarTypeDto.MONOGRAM,
-                    avatarMonogram = "AB",
+                    avatarType = AvatarTypeDto.INITIALS,
+                    avatarInitials = "AB",
                     avatarImageUri = null,
                     avatarIconName = null,
                 ),
-                Avatar.Monogram(accountId = ACCOUNT_ID, value = "AB"),
+                Avatar.Initials(accountId = ACCOUNT_ID, value = "AB"),
             ),
             TestCase(
                 AvatarDto(
                     accountId = ACCOUNT_ID,
                     avatarType = AvatarTypeDto.IMAGE,
-                    avatarMonogram = null,
+                    avatarInitials = null,
                     avatarImageUri = "uri://img",
                     avatarIconName = null,
                 ),
@@ -144,7 +144,7 @@ class DefaultAccountAvatarDataMapperTest {
                 AvatarDto(
                     accountId = ACCOUNT_ID,
                     avatarType = AvatarTypeDto.ICON,
-                    avatarMonogram = null,
+                    avatarInitials = null,
                     avatarImageUri = null,
                     avatarIconName = "icon_name",
                 ),

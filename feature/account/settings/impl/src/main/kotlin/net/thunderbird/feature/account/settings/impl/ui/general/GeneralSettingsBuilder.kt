@@ -17,10 +17,10 @@ import net.thunderbird.feature.account.AccountId
 import net.thunderbird.feature.account.avatar.Avatar
 import net.thunderbird.feature.account.avatar.AvatarIcon
 import net.thunderbird.feature.account.avatar.AvatarIconCatalog
-import net.thunderbird.feature.account.avatar.AvatarMonogramCreator
+import net.thunderbird.feature.account.avatar.AvatarInitialsCreator
 import net.thunderbird.feature.account.settings.R
 import net.thunderbird.feature.account.settings.impl.domain.AccountSettingsDomainContract.ValidateAccountNameError
-import net.thunderbird.feature.account.settings.impl.domain.AccountSettingsDomainContract.ValidateMonogramError
+import net.thunderbird.feature.account.settings.impl.domain.AccountSettingsDomainContract.ValidateInitialsError
 import net.thunderbird.feature.account.settings.impl.ui.general.GeneralSettingsContract.Event
 import net.thunderbird.feature.account.settings.impl.ui.general.GeneralSettingsContract.State
 import net.thunderbird.feature.account.settings.impl.ui.general.components.AvatarImageSelection
@@ -34,7 +34,7 @@ import net.thunderbird.feature.account.storage.profile.AvatarDto
 internal class GeneralSettingsBuilder(
     private val resources: StringsResourceManager,
     private val accountColors: ImmutableList<Int>,
-    private val monogramCreator: AvatarMonogramCreator,
+    private val initialsCreator: AvatarInitialsCreator,
     private val validator: GeneralSettingsContract.Validator,
     private val featureFlagProvider: FeatureFlagProvider,
     private val iconCatalog: AvatarIconCatalog<AvatarIcon<ImageVector>>,
@@ -64,7 +64,7 @@ internal class GeneralSettingsBuilder(
             )
 
             when (val avatar = state.avatar) {
-                is Avatar.Monogram -> settings += avatarMonogram(monogram = avatar.value)
+                is Avatar.Initials -> settings += avatarInitials(initials = avatar.value)
 
                 is Avatar.Image -> settings += avatarImage(
                     onSelectImageClick = { onEvent(Event.OnSelectAvatarImageClick) },
@@ -157,25 +157,25 @@ internal class GeneralSettingsBuilder(
         colors = accountColors,
     )
 
-    private fun avatarMonogram(
-        monogram: String,
+    private fun avatarInitials(
+        initials: String,
     ): Setting = SettingValue.Text(
-        id = GeneralSettingId.AVATAR_MONOGRAM,
+        id = GeneralSettingId.AVATAR_INITIALS,
         title = { resources.stringResource(R.string.account_settings_general_avatar_initials_title) },
         description = { resources.stringResource(R.string.account_settings_general_avatar_initials_description) },
         icon = { null },
-        value = monogram,
+        value = initials,
         transform = { it.uppercase() },
         validate = {
-            validator.validateMonogram(it).fold(
+            validator.validateInitials(it).fold(
                 onSuccess = { null },
                 onFailure = { failure ->
                     when (failure) {
-                        is ValidateMonogramError.EmptyMonogram -> resources.stringResource(
+                        is ValidateInitialsError.EmptyInitials -> resources.stringResource(
                             R.string.account_settings_general_avatar_initials_error_empty,
                         )
 
-                        is ValidateMonogramError.TooLongMonogram -> resources.stringResource(
+                        is ValidateInitialsError.TooLongInitials -> resources.stringResource(
                             R.string.account_settings_general_avatar_initials_error_too_long,
                         )
                     }
@@ -224,11 +224,11 @@ internal class GeneralSettingsBuilder(
     ): ImmutableList<SettingValue.SegmentedButton.SegmentedButtonOption<Avatar>> =
         persistentListOf(
             SettingValue.SegmentedButton.SegmentedButtonOption(
-                id = AVATAR_MONOGRAM_ID,
+                id = AVATAR_INITIALS_ID,
                 title = { resources.stringResource(R.string.account_settings_general_avatar_option_initials) },
-                value = (avatar as? Avatar.Monogram) ?: Avatar.Monogram(
+                value = (avatar as? Avatar.Initials) ?: Avatar.Initials(
                     accountId = accountId,
-                    value = monogramCreator.create(name, null),
+                    value = initialsCreator.create(name, null),
                 ),
             ),
             SettingValue.SegmentedButton.SegmentedButtonOption(
@@ -253,7 +253,7 @@ internal class GeneralSettingsBuilder(
         avatar: Avatar?,
         options: List<SettingValue.SegmentedButton.SegmentedButtonOption<Avatar>>,
     ): SettingValue.SegmentedButton.SegmentedButtonOption<Avatar> = when (avatar) {
-        is Avatar.Monogram, null -> options.first { it.id == AVATAR_MONOGRAM_ID }
+        is Avatar.Initials, null -> options.first { it.id == AVATAR_INITIALS_ID }
         is Avatar.Image -> options.first { it.id == AVATAR_IMAGE_ID }
         is Avatar.Icon -> options.first { it.id == AVATAR_ICON_ID }
     }
@@ -281,7 +281,7 @@ internal class GeneralSettingsBuilder(
         )
 
     private companion object {
-        const val AVATAR_MONOGRAM_ID = "avatar_monogram"
+        const val AVATAR_INITIALS_ID = "avatar_monogram"
         const val AVATAR_IMAGE_ID = "avatar_image"
         const val AVATAR_ICON_ID = "avatar_icon"
     }

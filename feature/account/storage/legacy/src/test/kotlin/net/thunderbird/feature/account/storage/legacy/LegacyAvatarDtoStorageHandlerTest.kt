@@ -26,7 +26,7 @@ class LegacyAvatarDtoStorageHandlerTest {
         // Assert
         assertThat(result.accountId).isEqualTo(accountId)
         assertThat(result.avatarType).isEqualTo(AVATAR_TYPE)
-        assertThat(result.avatarMonogram).isEqualTo(AVATAR_MONOGRAM)
+        assertThat(result.avatarInitials).isEqualTo(AVATAR_INITIALS)
         assertThat(result.avatarImageUri).isEqualTo(AVATAR_IMAGE_URI)
         assertThat(result.avatarIconName).isEqualTo(AVATAR_ICON_NAME)
     }
@@ -43,7 +43,7 @@ class LegacyAvatarDtoStorageHandlerTest {
 
         // Assert
         assertThat(editor.values["$accountId.avatarType"]).isEqualTo(AVATAR_TYPE.name)
-        assertThat(editor.values["$accountId.avatarMonogram"]).isEqualTo(AVATAR_MONOGRAM)
+        assertThat(editor.values["$accountId.avatarMonogram"]).isEqualTo(AVATAR_INITIALS)
         assertThat(editor.values["$accountId.avatarImageUri"]).isEqualTo(AVATAR_IMAGE_URI)
         assertThat(editor.values["$accountId.avatarIconName"]).isEqualTo(null)
     }
@@ -68,7 +68,7 @@ class LegacyAvatarDtoStorageHandlerTest {
         return AvatarDto(
             accountId = accountId,
             avatarType = AVATAR_TYPE,
-            avatarMonogram = AVATAR_MONOGRAM,
+            avatarInitials = AVATAR_INITIALS,
             avatarImageUri = AVATAR_IMAGE_URI,
             avatarIconName = null,
         )
@@ -78,7 +78,7 @@ class LegacyAvatarDtoStorageHandlerTest {
         return FakeStorage(
             mapOf(
                 "$accountId.avatarType" to AVATAR_TYPE.name,
-                "$accountId.avatarMonogram" to AVATAR_MONOGRAM,
+                "$accountId.avatarMonogram" to AVATAR_INITIALS,
                 "$accountId.avatarImageUri" to AVATAR_IMAGE_URI,
                 "$accountId.avatarIconName" to AVATAR_ICON_NAME,
             ),
@@ -88,8 +88,8 @@ class LegacyAvatarDtoStorageHandlerTest {
     private companion object {
         val accountId = FakeAccountData.ACCOUNT_ID
 
-        val AVATAR_TYPE = AvatarTypeDto.MONOGRAM
-        const val AVATAR_MONOGRAM = "TB"
+        val AVATAR_TYPE = AvatarTypeDto.INITIALS
+        const val AVATAR_INITIALS = "TB"
         const val AVATAR_IMAGE_URI = FakeAccountAvatarData.AVATAR_IMAGE_URI
         const val AVATAR_ICON_NAME = "icon-name"
     }

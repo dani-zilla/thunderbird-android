@@ -368,8 +368,8 @@ class LegacyAccountStorageHandlerTest {
                 color = 0xFF0000,
                 avatar = AvatarDto(
                     accountId = accountId,
-                    avatarType = AvatarTypeDto.MONOGRAM,
-                    avatarMonogram = "TA",
+                    avatarType = AvatarTypeDto.INITIALS,
+                    avatarInitials = "TA",
                     avatarImageUri = null,
                     avatarIconName = null,
                 ),
@@ -482,8 +482,8 @@ class LegacyAccountStorageHandlerTest {
                 color = 0,
                 avatar = AvatarDto(
                     accountId = accountId,
-                    avatarType = AvatarTypeDto.MONOGRAM,
-                    avatarMonogram = "T",
+                    avatarType = AvatarTypeDto.INITIALS,
+                    avatarInitials = "T",
                     avatarImageUri = null,
                     avatarIconName = null,
                 ),

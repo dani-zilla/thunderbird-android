@@ -20,7 +20,7 @@ internal fun GeneralSettingsContentPreview() {
                 subtitle = "Subtitle",
                 name = StringInputField(value = "Alice"),
                 color = IntegerInputField(value = 0x112233),
-                avatar = Avatar.Monogram(
+                avatar = Avatar.Initials(
                     accountId = AccountIdFactory.create(),
                     value = "AL",
                 ),

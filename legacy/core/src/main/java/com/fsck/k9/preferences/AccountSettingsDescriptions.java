@@ -299,7 +299,7 @@ class AccountSettingsDescriptions {
                 new V(91, new BooleanSetting(true))
         ));
         s.put("avatarType", Settings.versions(
-                new V(104, new EnumSetting<>(AvatarTypeDto.class, AvatarTypeDto.MONOGRAM))
+                new V(104, new EnumSetting<>(AvatarTypeDto.class, AvatarTypeDto.INITIALS))
         ));
         s.put("avatarMonogram", Settings.versions(
             new V(104, new StringSetting("XX"))

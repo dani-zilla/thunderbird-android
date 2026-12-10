@@ -104,7 +104,7 @@ internal class SendingMailSettingsViewModelTest {
                 avatar = net.thunderbird.feature.account.storage.profile.AvatarDto(
                     accountId = accountId,
                     avatarType = net.thunderbird.feature.account.storage.profile.AvatarTypeDto.ICON,
-                    avatarMonogram = null,
+                    avatarInitials = null,
                     avatarImageUri = null,
                     avatarIconName = "star",
                 ),

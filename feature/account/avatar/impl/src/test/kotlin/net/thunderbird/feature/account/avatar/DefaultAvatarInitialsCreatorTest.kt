@@ -4,9 +4,9 @@ import assertk.assertThat
 import assertk.assertions.isEqualTo
 import kotlin.test.Test
 
-class DefaultAvatarMonogramCreatorTest {
+class DefaultAvatarInitialsCreatorTest {
 
-    private val testSubject = DefaultAvatarMonogramCreator()
+    private val testSubject = DefaultAvatarInitialsCreator()
 
     @Test
     fun `create returns correct monogram for name`() {

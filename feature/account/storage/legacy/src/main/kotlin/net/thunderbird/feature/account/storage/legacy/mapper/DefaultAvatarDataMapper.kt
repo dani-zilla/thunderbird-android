@@ -9,18 +9,18 @@ class DefaultAvatarDataMapper : AvatarDataMapper {
 
     override fun toDomain(dto: AvatarDto): Avatar {
         return when (dto.avatarType) {
-            AvatarTypeDto.MONOGRAM -> Avatar.Monogram(
+            AvatarTypeDto.INITIALS -> Avatar.Initials(
                 accountId = dto.accountId,
-                value = dto.avatarMonogram ?: DEFAULT_MONOGRAM,
+                value = dto.avatarInitials ?: DEFAULT_INITIALS,
             )
 
             AvatarTypeDto.IMAGE -> {
                 val uri = dto.avatarImageUri
 
                 if (uri.isNullOrEmpty()) {
-                    Avatar.Monogram(
+                    Avatar.Initials(
                         accountId = dto.accountId,
-                        value = DEFAULT_MONOGRAM,
+                        value = DEFAULT_INITIALS,
                     )
                 } else {
                     Avatar.Image(
@@ -34,9 +34,9 @@ class DefaultAvatarDataMapper : AvatarDataMapper {
                 val name = dto.avatarIconName
 
                 if (name.isNullOrEmpty()) {
-                    Avatar.Monogram(
+                    Avatar.Initials(
                         accountId = dto.accountId,
-                        value = DEFAULT_MONOGRAM,
+                        value = DEFAULT_INITIALS,
                     )
                 } else {
                     Avatar.Icon(
@@ -52,17 +52,17 @@ class DefaultAvatarDataMapper : AvatarDataMapper {
         return AvatarDto(
             accountId = domain.accountId,
             avatarType = when (domain) {
-                is Avatar.Monogram -> AvatarTypeDto.MONOGRAM
+                is Avatar.Initials -> AvatarTypeDto.INITIALS
                 is Avatar.Image -> AvatarTypeDto.IMAGE
                 is Avatar.Icon -> AvatarTypeDto.ICON
             },
-            avatarMonogram = if (domain is Avatar.Monogram) domain.value else null,
+            avatarInitials = if (domain is Avatar.Initials) domain.value else null,
             avatarImageUri = if (domain is Avatar.Image) domain.uri else null,
             avatarIconName = if (domain is Avatar.Icon) domain.name else null,
         )
     }
 
     private companion object {
-        const val DEFAULT_MONOGRAM = "XX"
+        const val DEFAULT_INITIALS = "XX"
     }
 }

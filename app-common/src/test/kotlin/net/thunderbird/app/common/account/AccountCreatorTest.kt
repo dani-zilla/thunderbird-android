@@ -59,7 +59,7 @@ class AccountCreatorTest {
         messagingController = mock<MessagingController>(),
         backendManager = backendManager,
         deletePolicyProvider = mock<DeletePolicyProvider>(),
-        avatarMonogramCreator = { _, _ -> "AB" },
+        avatarInitialsCreator = { _, _ -> "AB" },
         unifiedInboxConfigurator = mock<UnifiedInboxConfigurator>(),
         accountDefaultsProvider = accountDefaultsProvider,
         featureFlagProvider = mock(),
@@ -103,8 +103,8 @@ class AccountCreatorTest {
         assertThat(result.profile.name).isEqualTo("Personal")
         assertThat(result.profile.color).isEqualTo(0x123456)
         assertThat(result.profile.avatar.accountId).isEqualTo(accountId)
-        assertThat(result.profile.avatar.avatarType).isEqualTo(AvatarTypeDto.MONOGRAM)
-        assertThat(result.profile.avatar.avatarMonogram).isEqualTo("AB")
+        assertThat(result.profile.avatar.avatarType).isEqualTo(AvatarTypeDto.INITIALS)
+        assertThat(result.profile.avatar.avatarInitials).isEqualTo("AB")
         assertThat(result.identities.single().description).isEqualTo("Default identity")
         assertThat(result.identities.single().name).isEqualTo("User")
         assertThat(result.identities.single().email).isEqualTo("user@example.com")

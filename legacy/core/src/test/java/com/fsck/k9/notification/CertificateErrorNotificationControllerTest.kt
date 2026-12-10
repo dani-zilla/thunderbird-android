@@ -162,8 +162,8 @@ class CertificateErrorNotificationControllerTest : RobolectricTest() {
             color = 0,
             avatar = AvatarDto(
                 accountId = accountId,
-                avatarType = AvatarTypeDto.MONOGRAM,
-                avatarMonogram = null,
+                avatarType = AvatarTypeDto.INITIALS,
+                avatarInitials = null,
                 avatarImageUri = null,
                 avatarIconName = null,
             ),

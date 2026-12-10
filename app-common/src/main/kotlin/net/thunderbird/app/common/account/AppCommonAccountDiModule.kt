@@ -22,9 +22,9 @@ import net.thunderbird.core.android.account.LegacyAccountManager
 import net.thunderbird.core.android.account.LegacyAccountRepository
 import net.thunderbird.feature.account.avatar.AvatarIcon
 import net.thunderbird.feature.account.avatar.AvatarIconCatalog
-import net.thunderbird.feature.account.avatar.AvatarMonogramCreator
+import net.thunderbird.feature.account.avatar.AvatarInitialsCreator
 import net.thunderbird.feature.account.avatar.DefaultAvatarIconCatalog
-import net.thunderbird.feature.account.avatar.DefaultAvatarMonogramCreator
+import net.thunderbird.feature.account.avatar.DefaultAvatarInitialsCreator
 import net.thunderbird.feature.account.core.AccountCoreExternalContract.AccountProfileLocalDataSource
 import net.thunderbird.feature.account.storage.legacy.featureAccountStorageLegacyDiModule
 import org.koin.android.ext.koin.androidApplication
@@ -104,8 +104,8 @@ internal val appCommonAccountDiModule = module {
         DefaultAvatarIconCatalog()
     }
 
-    factory<AvatarMonogramCreator> {
-        DefaultAvatarMonogramCreator()
+    factory<AvatarInitialsCreator> {
+        DefaultAvatarInitialsCreator()
     }
 
     factory<LegacyAccountRepository> {
@@ -123,7 +123,7 @@ internal val appCommonAccountDiModule = module {
             messagingController = get(),
             backendManager = get(),
             deletePolicyProvider = get(),
-            avatarMonogramCreator = get(),
+            avatarInitialsCreator = get(),
             unifiedInboxConfigurator = get(),
             accountDefaultsProvider = get(),
             featureFlagProvider = get(),

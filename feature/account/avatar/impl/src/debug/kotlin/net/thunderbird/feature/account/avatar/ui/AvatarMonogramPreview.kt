@@ -7,10 +7,10 @@ import net.thunderbird.components.ui.bolt.PreviewWithTheme
 
 @Composable
 @PreviewLightDark
-internal fun AvatarMonogramPreview() {
+internal fun AvatarInitialsPreview() {
     PreviewWithTheme {
-        AvatarMonogram(
-            monogram = "AB",
+        AvatarInitials(
+            initials = "AB",
             color = Color.Red,
             size = AvatarSize.MEDIUM,
         )
@@ -19,10 +19,10 @@ internal fun AvatarMonogramPreview() {
 
 @Composable
 @PreviewLightDark
-internal fun AvatarMonogramLargePreview() {
+internal fun AvatarInitialsLargePreview() {
     PreviewWithTheme {
-        AvatarMonogram(
-            monogram = "AB",
+        AvatarInitials(
+            initials = "AB",
             color = Color.Red,
             size = AvatarSize.LARGE,
         )

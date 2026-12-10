@@ -6,11 +6,11 @@ import assertk.assertions.prop
 import kotlin.test.Test
 import net.thunderbird.components.core.outcome.Outcome
 import net.thunderbird.core.validation.ValidationError
-import net.thunderbird.feature.account.settings.impl.domain.AccountSettingsDomainContract.ValidateMonogramError
+import net.thunderbird.feature.account.settings.impl.domain.AccountSettingsDomainContract.ValidateInitialsError
 
-class ValidateAvatarMonogramTest {
+class ValidateAvatarInitialsTest {
 
-    private val testSubject = ValidateAvatarMonogram()
+    private val testSubject = ValidateAvatarInitials()
 
     @Test
     fun `should succeed when monogram length is between 1 and 3`() {
@@ -32,7 +32,7 @@ class ValidateAvatarMonogramTest {
 
         assertThat(result).isInstanceOf<Outcome.Failure<ValidationError>>()
             .prop(Outcome.Failure<ValidationError>::error)
-            .isInstanceOf<ValidateMonogramError.EmptyMonogram>()
+            .isInstanceOf<ValidateInitialsError.EmptyInitials>()
     }
 
     @Test
@@ -41,7 +41,7 @@ class ValidateAvatarMonogramTest {
 
         assertThat(result).isInstanceOf<Outcome.Failure<ValidationError>>()
             .prop(Outcome.Failure<ValidationError>::error)
-            .isInstanceOf<ValidateMonogramError.EmptyMonogram>()
+            .isInstanceOf<ValidateInitialsError.EmptyInitials>()
     }
 
     @Test
@@ -50,7 +50,7 @@ class ValidateAvatarMonogramTest {
 
         assertThat(result).isInstanceOf<Outcome.Failure<ValidationError>>()
             .prop(Outcome.Failure<ValidationError>::error)
-            .isInstanceOf<ValidateMonogramError.TooLongMonogram>()
+            .isInstanceOf<ValidateInitialsError.TooLongInitials>()
     }
 
     @Test
@@ -59,6 +59,6 @@ class ValidateAvatarMonogramTest {
 
         assertThat(result).isInstanceOf<Outcome.Failure<ValidationError>>()
             .prop(Outcome.Failure<ValidationError>::error)
-            .isInstanceOf<ValidateMonogramError.TooLongMonogram>()
+            .isInstanceOf<ValidateInitialsError.TooLongInitials>()
     }
 }

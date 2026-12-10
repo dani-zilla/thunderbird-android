@@ -31,8 +31,8 @@ import net.thunderbird.feature.account.avatar.AvatarIconCatalog
 import net.thunderbird.feature.account.avatar.DefaultAvatarIcons
 import net.thunderbird.feature.account.settings.R
 import net.thunderbird.feature.account.settings.impl.domain.AccountSettingsDomainContract.ValidateAccountNameError
-import net.thunderbird.feature.account.settings.impl.domain.AccountSettingsDomainContract.ValidateMonogramError
-import net.thunderbird.feature.account.settings.impl.domain.usecase.FakeAvatarMonogramCreator
+import net.thunderbird.feature.account.settings.impl.domain.AccountSettingsDomainContract.ValidateInitialsError
+import net.thunderbird.feature.account.settings.impl.domain.usecase.FakeAvatarInitialsCreator
 import net.thunderbird.feature.account.storage.profile.AvatarDto
 
 internal class GeneralSettingsBuilderTest {
@@ -44,10 +44,10 @@ internal class GeneralSettingsBuilderTest {
 
         override fun stringResource(resourceId: Int, vararg formatArgs: Any?): String = stringResource(resourceId)
     }
-    private val monogramCreator = FakeAvatarMonogramCreator()
+    private val initialsCreator = FakeAvatarInitialsCreator()
     private val validator = object : GeneralSettingsContract.Validator {
         override fun validateName(name: String) = Outcome.success(Unit)
-        override fun validateMonogram(monogram: String) = Outcome.success(Unit)
+        override fun validateInitials(initials: String) = Outcome.success(Unit)
     }
     private val iconCatalog = object : AvatarIconCatalog<AvatarIcon<ImageVector>> {
 
@@ -83,7 +83,7 @@ internal class GeneralSettingsBuilderTest {
             resources = resources,
             accountColors = ACCOUNT_COLORS,
             featureFlagProvider = enabled(false),
-            monogramCreator = monogramCreator,
+            initialsCreator = initialsCreator,
             validator = validator,
             iconCatalog = iconCatalog,
         )
@@ -126,7 +126,7 @@ internal class GeneralSettingsBuilderTest {
             resources = resources,
             accountColors = ACCOUNT_COLORS,
             featureFlagProvider = enabled(false),
-            monogramCreator = monogramCreator,
+            initialsCreator = initialsCreator,
             validator = validator,
             iconCatalog = iconCatalog,
         )
@@ -154,7 +154,7 @@ internal class GeneralSettingsBuilderTest {
             resources = resources,
             accountColors = ACCOUNT_COLORS,
             featureFlagProvider = enabled(true),
-            monogramCreator = monogramCreator,
+            initialsCreator = initialsCreator,
             validator = validator,
             iconCatalog = iconCatalog,
         )
@@ -178,7 +178,7 @@ internal class GeneralSettingsBuilderTest {
             resources = resources,
             accountColors = ACCOUNT_COLORS,
             featureFlagProvider = enabled(false),
-            monogramCreator = monogramCreator,
+            initialsCreator = initialsCreator,
             validator = validator,
             iconCatalog = iconCatalog,
         )
@@ -194,10 +194,10 @@ internal class GeneralSettingsBuilderTest {
     }
 
     @Test
-    fun `avatar selection should match provided avatar or default to monogram`() {
-        // Monogram
+    fun `avatar selection should match provided avatar or default to initials`() {
+        // Initials (avatar_monogram option ID)
         assertSelectedAvatarOption(
-            avatar = Avatar.Monogram(accountId = accountId, value = "AB"),
+            avatar = Avatar.Initials(accountId = accountId, value = "AB"),
             expectedOptionId = "avatar_monogram",
         )
         // Image
@@ -210,7 +210,7 @@ internal class GeneralSettingsBuilderTest {
             avatar = Avatar.Icon(accountId = accountId, name = "icon"),
             expectedOptionId = "avatar_icon",
         )
-        // Null defaults to monogram
+        // Null defaults to initials (monogram)
         assertSelectedAvatarOption(
             avatar = null,
             expectedOptionId = "avatar_monogram",
@@ -218,29 +218,29 @@ internal class GeneralSettingsBuilderTest {
     }
 
     @Test
-    fun `should include monogram setting when avatar is monogram and feature flag is enabled and use description`() {
+    fun `should include initials setting when avatar is initials and feature flag is enabled and use description`() {
         // Arrange
         val builder = GeneralSettingsBuilder(
             resources = resources,
             accountColors = ACCOUNT_COLORS,
             featureFlagProvider = enabled(true),
-            monogramCreator = monogramCreator,
+            initialsCreator = initialsCreator,
             validator = validator,
             iconCatalog = iconCatalog,
         )
         val state = GeneralSettingsContract.State(
             name = StringInputField(value = "Thunderbird"),
             color = IntegerInputField(value = 0),
-            avatar = Avatar.Monogram(accountId = accountId, value = "TB"),
+            avatar = Avatar.Initials(accountId = accountId, value = "TB"),
         )
 
         // Act
         val settings = builder.build(accountId, state) {}
 
         // Assert
-        val monogramSetting = settings.firstOrNull { it.id == GeneralSettingId.AVATAR_MONOGRAM }
-        assertThat(monogramSetting).isNotNull()
-        val textSetting = monogramSetting as SettingValue.Text
+        val initialsSetting = settings.firstOrNull { it.id == GeneralSettingId.AVATAR_INITIALS }
+        assertThat(initialsSetting).isNotNull()
+        val textSetting = initialsSetting as SettingValue.Text
         assertThat(textSetting.value).isEqualTo("TB")
         assertThat(
             textSetting.description(),
@@ -249,38 +249,38 @@ internal class GeneralSettingsBuilderTest {
 
     @Test
     fun `should map validation errors to resource provider strings`() {
-        // Arrange: validator that fails for both name and monogram
+        // Arrange: validator that fails for both name and initials
         val failingValidator = object : GeneralSettingsContract.Validator {
             override fun validateName(name: String): Outcome<Unit, ValidateAccountNameError> =
                 Outcome.failure(ValidateAccountNameError.EmptyName)
 
-            override fun validateMonogram(monogram: String): Outcome<Unit, ValidateMonogramError> =
-                Outcome.failure(ValidateMonogramError.TooLongMonogram)
+            override fun validateInitials(initials: String): Outcome<Unit, ValidateInitialsError> =
+                Outcome.failure(ValidateInitialsError.TooLongInitials)
         }
         val builder = GeneralSettingsBuilder(
             resources = resources,
             accountColors = ACCOUNT_COLORS,
             featureFlagProvider = enabled(true),
-            monogramCreator = monogramCreator,
+            initialsCreator = initialsCreator,
             validator = failingValidator,
             iconCatalog = iconCatalog,
         )
         val state = GeneralSettingsContract.State(
             name = StringInputField(value = ""),
             color = IntegerInputField(value = 0),
-            avatar = Avatar.Monogram(accountId = accountId, value = "TB"),
+            avatar = Avatar.Initials(accountId = accountId, value = "TB"),
         )
 
         // Act
         val settings = builder.build(accountId, state) {}
         val nameSetting = settings.first { it.id == GeneralSettingId.NAME } as SettingValue.Text
-        val monogramSetting = settings.first { it.id == GeneralSettingId.AVATAR_MONOGRAM } as SettingValue.Text
+        val initialsSetting = settings.first { it.id == GeneralSettingId.AVATAR_INITIALS } as SettingValue.Text
 
-        // Assert: name empty error and monogram too long error come from resource provider
+        // Assert: name empty error and initials too long error come from resource provider
         assertThat(nameSetting.validate("")).isEqualTo(
             resources.stringResource(R.string.account_settings_general_name_error_empty),
         )
-        assertThat(monogramSetting.validate("TOO_LONG")).isEqualTo(
+        assertThat(initialsSetting.validate("TOO_LONG")).isEqualTo(
             resources.stringResource(R.string.account_settings_general_avatar_initials_error_too_long),
         )
     }
@@ -294,7 +294,7 @@ internal class GeneralSettingsBuilderTest {
             resources = resources,
             accountColors = ACCOUNT_COLORS,
             featureFlagProvider = enabled(true),
-            monogramCreator = monogramCreator,
+            initialsCreator = initialsCreator,
             validator = validator,
             iconCatalog = iconCatalog,
         )
@@ -332,7 +332,7 @@ internal class GeneralSettingsBuilderTest {
             resources = resources,
             accountColors = ACCOUNT_COLORS,
             featureFlagProvider = enabled(true),
-            monogramCreator = monogramCreator,
+            initialsCreator = initialsCreator,
             validator = validator,
             iconCatalog = iconCatalog,
         )
@@ -347,14 +347,14 @@ internal class GeneralSettingsBuilderTest {
             it.prop(Setting::id).isEqualTo(GeneralSettingId.AVATAR_ICON)
         }
 
-        // Arrange: enabled + avatar monogram
-        val stateMonogram = GeneralSettingsContract.State(
+        // Arrange: enabled + avatar initials
+        val stateInitials = GeneralSettingsContract.State(
             name = StringInputField(value = "Thunderbird"),
             color = IntegerInputField(value = 0),
-            avatar = Avatar.Monogram(accountId = accountId, value = "TB"),
+            avatar = Avatar.Initials(accountId = accountId, value = "TB"),
         )
-        val settingsMonogram = builderEnabled.build(accountId, stateMonogram) {}
-        assertThat(settingsMonogram).none {
+        val settingsInitials = builderEnabled.build(accountId, stateInitials) {}
+        assertThat(settingsInitials).none {
             it.isInstanceOf<SettingValue.IconList>()
             it.prop(Setting::id).isEqualTo(GeneralSettingId.AVATAR_ICON)
         }
@@ -364,7 +364,7 @@ internal class GeneralSettingsBuilderTest {
             resources = resources,
             accountColors = ACCOUNT_COLORS,
             featureFlagProvider = enabled(false),
-            monogramCreator = monogramCreator,
+            initialsCreator = initialsCreator,
             validator = validator,
             iconCatalog = iconCatalog,
         )
@@ -382,7 +382,7 @@ internal class GeneralSettingsBuilderTest {
             resources = resources,
             accountColors = ACCOUNT_COLORS,
             featureFlagProvider = enabled(true),
-            monogramCreator = monogramCreator,
+            initialsCreator = initialsCreator,
             validator = validator,
             iconCatalog = iconCatalog,
         )
@@ -407,7 +407,7 @@ internal class GeneralSettingsBuilderTest {
             resources = resources,
             accountColors = ACCOUNT_COLORS,
             featureFlagProvider = enabled(true),
-            monogramCreator = monogramCreator,
+            initialsCreator = initialsCreator,
             validator = validator,
             iconCatalog = iconCatalog,
         )
@@ -434,7 +434,7 @@ internal class GeneralSettingsBuilderTest {
             resources = resources,
             accountColors = ACCOUNT_COLORS,
             featureFlagProvider = enabled(true),
-            monogramCreator = monogramCreator,
+            initialsCreator = initialsCreator,
             validator = validator,
             iconCatalog = iconCatalog,
         )
@@ -461,7 +461,7 @@ internal class GeneralSettingsBuilderTest {
             resources = resources,
             accountColors = ACCOUNT_COLORS,
             featureFlagProvider = enabled(true),
-            monogramCreator = monogramCreator,
+            initialsCreator = initialsCreator,
             validator = validator,
             iconCatalog = iconCatalog,
         )
@@ -485,7 +485,7 @@ internal class GeneralSettingsBuilderTest {
             resources = resources,
             accountColors = ACCOUNT_COLORS,
             featureFlagProvider = enabled(false),
-            monogramCreator = monogramCreator,
+            initialsCreator = initialsCreator,
             validator = validator,
             iconCatalog = iconCatalog,
         )
@@ -506,7 +506,7 @@ internal class GeneralSettingsBuilderTest {
             resources = resources,
             accountColors = ACCOUNT_COLORS,
             featureFlagProvider = enabled(true),
-            monogramCreator = monogramCreator,
+            initialsCreator = initialsCreator,
             validator = validator,
             iconCatalog = iconCatalog,
         )
@@ -521,11 +521,11 @@ internal class GeneralSettingsBuilderTest {
         val segmented = settings.first { it.id == GeneralSettingId.AVATAR_OPTIONS } as SettingValue.SegmentedButton<*>
 
         // Assert defaults inside options
-        val monogram = segmented.options.first { it.id == "avatar_monogram" }.value as Avatar.Monogram
+        val initials = segmented.options.first { it.id == "avatar_monogram" }.value as Avatar.Initials
         val image = segmented.options.first { it.id == "avatar_image" }.value as Avatar.Image
         val icon = segmented.options.first { it.id == "avatar_icon" }.value as Avatar.Icon
 
-        assertThat(monogram.value).isEqualTo(monogramCreator.create("Thunderbird", null))
+        assertThat(initials.value).isEqualTo(initialsCreator.create("Thunderbird", null))
         assertThat(image.uri).isEqualTo(AvatarDto.PLACEHOLDER_IMAGE_URI)
         assertThat(icon.name).isEqualTo(iconCatalog.defaultIcon.id)
     }

@@ -144,8 +144,8 @@ class UnreadWidgetDataProviderTest : AutoCloseKoinTest() {
             color = 0,
             avatar = AvatarDto(
                 accountId = accountId,
-                avatarType = AvatarTypeDto.MONOGRAM,
-                avatarMonogram = "A",
+                avatarType = AvatarTypeDto.INITIALS,
+                avatarInitials = "A",
                 avatarImageUri = null,
                 avatarIconName = null,
             ),

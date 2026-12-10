@@ -148,8 +148,8 @@ class LegacyAccountLocalDataSourceTest {
                     color = -1,
                     avatar = AvatarDto(
                         accountId = id,
-                        avatarType = AvatarTypeDto.MONOGRAM,
-                        avatarMonogram = "NA",
+                        avatarType = AvatarTypeDto.INITIALS,
+                        avatarInitials = "NA",
                         avatarImageUri = null,
                         avatarIconName = null,
                     ),

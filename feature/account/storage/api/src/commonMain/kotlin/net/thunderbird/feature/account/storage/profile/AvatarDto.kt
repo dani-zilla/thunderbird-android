@@ -5,7 +5,7 @@ import net.thunderbird.feature.account.AccountId
 data class AvatarDto(
     val accountId: AccountId,
     val avatarType: AvatarTypeDto,
-    val avatarMonogram: String?,
+    val avatarInitials: String?,
     val avatarImageUri: String?,
     val avatarIconName: String?,
 ) {

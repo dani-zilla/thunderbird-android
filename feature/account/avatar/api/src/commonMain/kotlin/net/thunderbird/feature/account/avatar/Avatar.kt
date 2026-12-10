@@ -8,7 +8,7 @@ import net.thunderbird.feature.account.AccountId
 sealed interface Avatar {
     val accountId: AccountId
 
-    data class Monogram(
+    data class Initials(
         override val accountId: AccountId,
         val value: String,
     ) : Avatar

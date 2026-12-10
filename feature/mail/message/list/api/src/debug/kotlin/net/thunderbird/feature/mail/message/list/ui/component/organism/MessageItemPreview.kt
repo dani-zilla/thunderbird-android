@@ -31,7 +31,7 @@ import net.thunderbird.feature.mail.message.list.ui.state.Avatar
 private class MessageItemPrevParamCol : CollectionPreviewParameterProvider<MessageItemPrevParams>(
     collection = listOf(
         MessageItemPrevParams(
-            previewName = "Monogram encrypted favourite",
+            previewName = "Initials encrypted favourite",
             sender = "Sender Name",
             subject = "The subject",
             excerpt = LoremIpsum(words = 3).values.joinToString(),
@@ -45,7 +45,7 @@ private class MessageItemPrevParamCol : CollectionPreviewParameterProvider<Messa
             ),
         ),
         MessageItemPrevParams(
-            previewName = "Monogram with attachment",
+            previewName = "Initials with attachment",
             sender = "Sender Name",
             subject = "The subject",
             excerpt = LoremIpsum(words = 5).values.joinToString(),

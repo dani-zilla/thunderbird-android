@@ -16,7 +16,6 @@ import com.fsck.k9.core.BuildConfig
 import com.fsck.k9.mail.AuthType
 import com.fsck.k9.mail.ConnectionSecurity
 import com.fsck.k9.mail.ServerSettings
-import com.fsck.k9.mailstore.MigrationsHelper
 import com.fsck.k9.storage.migrations.FakeMigrationsHelper
 import net.thunderbird.components.core.logging.testing.TestLogger
 import net.thunderbird.core.android.account.FolderMode
@@ -391,8 +390,8 @@ class StoreSchemaDefinitionTest : RobolectricTest() {
         val accountId = AccountIdFactory.of(ACCOUNT_UUID)
         val avatar = AvatarDto(
             accountId = accountId,
-            avatarType = AvatarTypeDto.MONOGRAM,
-            avatarMonogram = null,
+            avatarType = AvatarTypeDto.INITIALS,
+            avatarInitials = null,
             avatarImageUri = null,
             avatarIconName = null,
         )

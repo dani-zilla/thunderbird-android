@@ -395,8 +395,8 @@ private fun createLegacyAccount(id: AccountId): LegacyAccount {
             color = 0,
             avatar = AvatarDto(
                 accountId = id,
-                avatarType = AvatarTypeDto.MONOGRAM,
-                avatarMonogram = "A",
+                avatarType = AvatarTypeDto.INITIALS,
+                avatarInitials = "A",
                 avatarImageUri = null,
                 avatarIconName = null,
             ),

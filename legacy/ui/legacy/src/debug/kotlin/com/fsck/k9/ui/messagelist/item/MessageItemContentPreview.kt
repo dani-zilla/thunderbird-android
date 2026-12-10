@@ -19,7 +19,7 @@ import net.thunderbird.core.common.mail.EmailAddress
 import net.thunderbird.core.preference.display.visualSettings.message.list.MessageListDateTimeFormat
 import net.thunderbird.core.preference.display.visualSettings.message.list.UiDensity
 import net.thunderbird.feature.account.AccountIdFactory
-import net.thunderbird.feature.account.avatar.AvatarMonogramCreator
+import net.thunderbird.feature.account.avatar.AvatarInitialsCreator
 import net.thunderbird.feature.account.storage.profile.AvatarDto
 import net.thunderbird.feature.account.storage.profile.AvatarTypeDto
 import net.thunderbird.feature.account.storage.profile.ProfileDto
@@ -33,7 +33,7 @@ internal fun MessageItemContentPreview() {
             isActive = true,
             isSelected = false,
             contactRepository = fakeContactRepository,
-            avatarMonogramCreator = fakeAvatarMonogramCreator,
+            avatarInitialsCreator = fakeAvatarInitialsCreator,
             onClick = {},
             onLongClick = {},
             onAvatarClick = {},
@@ -66,8 +66,8 @@ private val fakeMessageListItem = MessageListItem(
             color = 0xFF0000FF.toInt(),
             avatar = AvatarDto(
                 accountId = accountId,
-                avatarType = AvatarTypeDto.MONOGRAM,
-                avatarMonogram = "AB",
+                avatarType = AvatarTypeDto.INITIALS,
+                avatarInitials = "AB",
                 avatarImageUri = null,
                 avatarIconName = null,
             ),
@@ -127,4 +127,4 @@ private val fakeContactRepository = object : ContactRepository {
     override fun getPhotoUri(emailAddress: String) = null
 }
 
-private val fakeAvatarMonogramCreator = AvatarMonogramCreator { _, _ -> "SE" }
+private val fakeAvatarInitialsCreator = AvatarInitialsCreator { _, _ -> "SE" }

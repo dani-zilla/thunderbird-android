@@ -113,7 +113,7 @@ class DefaultAccountProfileRepositoryTest {
             id = PROFILE_ID_2,
             name = "Profile 2",
             color = 0x00FF00,
-            avatar = Avatar.Monogram(
+            avatar = Avatar.Initials(
                 accountId = PROFILE_ID_2,
                 value = "AB",
             ),

@@ -22,8 +22,8 @@ object FakeData {
             color = 0,
             avatar = AvatarDto(
                 accountId = FakeAccountData.ACCOUNT_ID,
-                avatarType = AvatarTypeDto.MONOGRAM,
-                avatarMonogram = "us",
+                avatarType = AvatarTypeDto.INITIALS,
+                avatarInitials = "us",
                 avatarImageUri = null,
                 avatarIconName = null,
             ),

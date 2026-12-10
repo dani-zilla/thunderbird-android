@@ -6,7 +6,7 @@ import com.fsck.k9.ui.messagelist.MessageListAppearance
 import com.fsck.k9.ui.messagelist.MessageListItem
 import net.thunderbird.core.android.common.contact.ContactRepository
 import net.thunderbird.core.ui.theme.api.FeatureThemeProvider
-import net.thunderbird.feature.account.avatar.AvatarMonogramCreator
+import net.thunderbird.feature.account.avatar.AvatarInitialsCreator
 
 /**
  * A composable view holder for message list items.
@@ -21,7 +21,7 @@ class ComposableMessageViewHolder(
     private val onFavouriteClick: (MessageListItem) -> Unit,
     private val appearance: () -> MessageListAppearance,
     private val contactRepository: ContactRepository,
-    private val avatarMonogramCreator: AvatarMonogramCreator,
+    private val avatarInitialsCreator: AvatarInitialsCreator,
 ) : MessageListViewHolder(composeView) {
 
     var uniqueId: Long = -1L
@@ -36,7 +36,7 @@ class ComposableMessageViewHolder(
                     isActive = isActive,
                     isSelected = isSelected,
                     contactRepository = contactRepository,
-                    avatarMonogramCreator = avatarMonogramCreator,
+                    avatarInitialsCreator = avatarInitialsCreator,
                     onClick = { onClick(item) },
                     onLongClick = { onLongClick(item) },
                     onAvatarClick = { onAvatarClick(item) },
@@ -53,7 +53,7 @@ class ComposableMessageViewHolder(
             context: Context,
             themeProvider: FeatureThemeProvider,
             contactRepository: ContactRepository,
-            avatarMonogramCreator: AvatarMonogramCreator,
+            avatarInitialsCreator: AvatarInitialsCreator,
             onClick: (MessageListItem) -> Unit,
             onLongClick: (MessageListItem) -> Unit,
             onFavouriteClick: (MessageListItem) -> Unit,
@@ -66,7 +66,7 @@ class ComposableMessageViewHolder(
                 composeView = composeView,
                 themeProvider = themeProvider,
                 contactRepository = contactRepository,
-                avatarMonogramCreator = avatarMonogramCreator,
+                avatarInitialsCreator = avatarInitialsCreator,
                 onClick = onClick,
                 onLongClick = onLongClick,
                 onAvatarClick = onAvatarClick,

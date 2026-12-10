@@ -18,8 +18,8 @@ class LegacyAvatarDtoStorageHandler : AvatarDtoStorageHandler {
 
         return AvatarDto(
             accountId = accountId,
-            avatarType = storage.getEnumOrDefault(keyGen.create(KEY_AVATAR_TYPE), AvatarTypeDto.MONOGRAM),
-            avatarMonogram = storage.getStringOrNull(keyGen.create(KEY_AVATAR_MONOGRAM)),
+            avatarType = storage.getEnumOrDefault(keyGen.create(KEY_AVATAR_TYPE), AvatarTypeDto.INITIALS),
+            avatarInitials = storage.getStringOrNull(keyGen.create(KEY_AVATAR_INITIALS)),
             avatarImageUri = storage.getStringOrNull(keyGen.create(KEY_AVATAR_IMAGE_URI)),
             avatarIconName = storage.getStringOrNull(keyGen.create(KEY_AVATAR_ICON_NAME)),
         )
@@ -34,7 +34,7 @@ class LegacyAvatarDtoStorageHandler : AvatarDtoStorageHandler {
 
         with(data) {
             editor.putEnum(keyGen.create(KEY_AVATAR_TYPE), avatarType)
-            editor.putString(keyGen.create(KEY_AVATAR_MONOGRAM), avatarMonogram)
+            editor.putString(keyGen.create(KEY_AVATAR_INITIALS), avatarInitials)
             editor.putString(keyGen.create(KEY_AVATAR_IMAGE_URI), avatarImageUri)
             editor.putString(keyGen.create(KEY_AVATAR_ICON_NAME), avatarIconName)
         }
@@ -48,14 +48,14 @@ class LegacyAvatarDtoStorageHandler : AvatarDtoStorageHandler {
         val keyGen = AccountKeyGenerator(accountId)
 
         editor.remove(keyGen.create(KEY_AVATAR_TYPE))
-        editor.remove(keyGen.create(KEY_AVATAR_MONOGRAM))
+        editor.remove(keyGen.create(KEY_AVATAR_INITIALS))
         editor.remove(keyGen.create(KEY_AVATAR_IMAGE_URI))
         editor.remove(keyGen.create(KEY_AVATAR_ICON_NAME))
     }
 
     private companion object Companion {
         const val KEY_AVATAR_TYPE = "avatarType"
-        const val KEY_AVATAR_MONOGRAM = "avatarMonogram"
+        const val KEY_AVATAR_INITIALS = "avatarMonogram"
         const val KEY_AVATAR_IMAGE_URI = "avatarImageUri"
         const val KEY_AVATAR_ICON_NAME = "avatarIconName"
     }

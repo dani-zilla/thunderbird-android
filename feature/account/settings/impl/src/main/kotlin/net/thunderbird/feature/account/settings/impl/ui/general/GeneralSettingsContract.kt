@@ -10,7 +10,7 @@ import net.thunderbird.core.validation.input.StringInputField
 import net.thunderbird.feature.account.AccountId
 import net.thunderbird.feature.account.avatar.Avatar
 import net.thunderbird.feature.account.settings.impl.domain.AccountSettingsDomainContract.ValidateAccountNameError
-import net.thunderbird.feature.account.settings.impl.domain.AccountSettingsDomainContract.ValidateMonogramError
+import net.thunderbird.feature.account.settings.impl.domain.AccountSettingsDomainContract.ValidateInitialsError
 
 internal interface GeneralSettingsContract {
 
@@ -53,7 +53,7 @@ internal interface GeneralSettingsContract {
 
     interface Validator {
         fun validateName(name: String): Outcome<Unit, ValidateAccountNameError>
-        fun validateMonogram(monogram: String): Outcome<Unit, ValidateMonogramError>
+        fun validateInitials(initials: String): Outcome<Unit, ValidateInitialsError>
     }
 
     fun interface SettingsBuilder {

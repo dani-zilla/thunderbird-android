@@ -8,7 +8,7 @@ internal data class MailDisplayAccount(
     val name: String,
     val email: String,
     val color: Int,
-    val avatar: Avatar = Avatar.Monogram(
+    val avatar: Avatar = Avatar.Initials(
         accountId = id,
         value = "?",
     ),

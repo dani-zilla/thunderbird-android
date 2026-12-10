@@ -24,7 +24,7 @@ import net.thunderbird.feature.mail.message.list.ui.state.MessageItemUi
 private class NewMessageItemPrevParamCol : CollectionPreviewParameterProvider<MessageItemPrevParams>(
     collection = listOf(
         MessageItemPrevParams(
-            previewName = "Single sender with monogram",
+            previewName = "Single sender with initials",
             sender = "Cynthia Alvarez",
             senderStyles = ComposedAddressStyle.AllBold,
             subject = "Laptop not booting after Windows update",

@@ -444,8 +444,8 @@ class NewMailNotificationManagerTest {
                 color = ACCOUNT_COLOR,
                 avatar = AvatarDto(
                     accountId = accountId,
-                    avatarType = AvatarTypeDto.MONOGRAM,
-                    avatarMonogram = "PE",
+                    avatarType = AvatarTypeDto.INITIALS,
+                    avatarInitials = "PE",
                     avatarImageUri = null,
                     avatarIconName = null,
                 ),

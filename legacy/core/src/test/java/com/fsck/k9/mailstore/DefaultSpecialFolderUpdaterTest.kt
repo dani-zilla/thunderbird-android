@@ -10,13 +10,10 @@ import com.fsck.k9.mail.ServerSettings
 import kotlin.uuid.ExperimentalUuidApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import net.thunderbird.core.android.account.Identity
 import net.thunderbird.core.android.account.LegacyAccount
-import net.thunderbird.core.android.account.LegacyAccountManager
 import net.thunderbird.core.android.account.fake.FakeLegacyAccountManager as SharedFakeLegacyAccountManager
 import net.thunderbird.core.common.mail.Protocols
 import net.thunderbird.components.core.logging.testing.TestLogger
@@ -273,8 +270,8 @@ class DefaultSpecialFolderUpdaterTest {
             color = 0,
             avatar = AvatarDto(
                 accountId = id,
-                avatarType = AvatarTypeDto.MONOGRAM,
-                avatarMonogram = "A",
+                avatarType = AvatarTypeDto.INITIALS,
+                avatarInitials = "A",
                 avatarImageUri = null,
                 avatarIconName = null,
             ),

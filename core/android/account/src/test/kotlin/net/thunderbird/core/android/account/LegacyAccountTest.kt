@@ -34,8 +34,8 @@ class LegacyAccountTest {
             color = PROFILE_COLOR,
             avatar = AvatarDto(
                 accountId = ACCOUNT_ID,
-                avatarType = AvatarTypeDto.MONOGRAM,
-                avatarMonogram = null,
+                avatarType = AvatarTypeDto.INITIALS,
+                avatarInitials = null,
                 avatarImageUri = null,
                 avatarIconName = null,
             ),

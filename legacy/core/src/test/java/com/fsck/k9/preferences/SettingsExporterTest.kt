@@ -125,7 +125,7 @@ class SettingsExporterTest : K9RobolectricTest() {
 
     @Test
     fun exportPreferences_omitsAvatarImageForMonogramAvatar() = runTest {
-        val accountUuid = saveAccount(avatarType = AvatarTypeDto.MONOGRAM, avatarMonogram = "XX")
+        val accountUuid = saveAccount(avatarType = AvatarTypeDto.INITIALS, avatarMonogram = "XX")
 
         val document = exportPreferences(false, setOf(accountUuid))
         val exported = document.rootElement.getChild("accounts").getChild("account")
@@ -192,7 +192,7 @@ class SettingsExporterTest : K9RobolectricTest() {
                 avatar = AvatarDto(
                     accountId = accountId,
                     avatarType = avatarType,
-                    avatarMonogram = avatarMonogram,
+                    avatarInitials = avatarMonogram,
                     avatarImageUri = avatarImageUri,
                     avatarIconName = avatarIconName,
                 ),

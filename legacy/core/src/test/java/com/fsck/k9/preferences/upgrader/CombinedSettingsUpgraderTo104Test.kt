@@ -21,7 +21,7 @@ class CombinedSettingsUpgraderTo104Test {
         val result = testSubject.upgrade(account)
 
         // Assert
-        assertThat(result.settings[AVATAR_MONOGRAM_KEY]).isEqualTo("JO")
+        assertThat(result.settings[AVATAR_INITIALS_KEY]).isEqualTo("JO")
     }
 
     @Test
@@ -36,7 +36,7 @@ class CombinedSettingsUpgraderTo104Test {
         val result = testSubject.upgrade(account)
 
         // Assert
-        assertThat(result.settings[AVATAR_MONOGRAM_KEY]).isEqualTo("JD")
+        assertThat(result.settings[AVATAR_INITIALS_KEY]).isEqualTo("JD")
     }
 
     @Test
@@ -51,7 +51,7 @@ class CombinedSettingsUpgraderTo104Test {
         val result = testSubject.upgrade(account)
 
         // Assert
-        assertThat(result.settings[AVATAR_MONOGRAM_KEY]).isEqualTo("TE")
+        assertThat(result.settings[AVATAR_INITIALS_KEY]).isEqualTo("TE")
     }
 
     @Test
@@ -63,7 +63,7 @@ class CombinedSettingsUpgraderTo104Test {
         val result = testSubject.upgrade(account)
 
         // Assert
-        assertThat(result.settings[AVATAR_MONOGRAM_KEY]).isEqualTo(AVATAR_MONOGRAM_DEFAULT)
+        assertThat(result.settings[AVATAR_INITIALS_KEY]).isEqualTo(AVATAR_INITIALS_DEFAULT)
     }
 
     @Test
@@ -78,7 +78,7 @@ class CombinedSettingsUpgraderTo104Test {
         val result = testSubject.upgrade(account)
 
         // Assert
-        assertThat(result.settings[AVATAR_MONOGRAM_KEY]).isEqualTo(AVATAR_MONOGRAM_DEFAULT)
+        assertThat(result.settings[AVATAR_INITIALS_KEY]).isEqualTo(AVATAR_INITIALS_DEFAULT)
     }
 
     @Test
@@ -86,14 +86,14 @@ class CombinedSettingsUpgraderTo104Test {
         // Arrange
         val account = createAccount(
             name = "John Doe",
-            settings = mapOf(AVATAR_MONOGRAM_KEY to "JD"),
+            settings = mapOf(AVATAR_INITIALS_KEY to "JD"),
         )
 
         // Act
         val result = testSubject.upgrade(account)
 
         // Assert
-        assertThat(result.settings[AVATAR_MONOGRAM_KEY]).isEqualTo("JD")
+        assertThat(result.settings[AVATAR_INITIALS_KEY]).isEqualTo("JD")
     }
 
     @Test
@@ -101,14 +101,14 @@ class CombinedSettingsUpgraderTo104Test {
         // Arrange
         val account = createAccount(
             name = "John Doe",
-            settings = mapOf(AVATAR_MONOGRAM_KEY to AVATAR_MONOGRAM_DEFAULT),
+            settings = mapOf(AVATAR_INITIALS_KEY to AVATAR_INITIALS_DEFAULT),
         )
 
         // Act
         val result = testSubject.upgrade(account)
 
         // Assert
-        assertThat(result.settings[AVATAR_MONOGRAM_KEY]).isEqualTo("JO")
+        assertThat(result.settings[AVATAR_INITIALS_KEY]).isEqualTo("JO")
     }
 
     private fun createAccount(
@@ -145,7 +145,7 @@ class CombinedSettingsUpgraderTo104Test {
     }
 
     private companion object {
-        const val AVATAR_MONOGRAM_KEY = "avatarMonogram"
-        const val AVATAR_MONOGRAM_DEFAULT = "XX"
+        const val AVATAR_INITIALS_KEY = "avatarMonogram"
+        const val AVATAR_INITIALS_DEFAULT = "XX"
     }
 }

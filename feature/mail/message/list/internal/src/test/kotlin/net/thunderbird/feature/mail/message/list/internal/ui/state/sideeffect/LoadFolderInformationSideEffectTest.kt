@@ -307,7 +307,7 @@ class LoadFolderInformationSideEffectTest : BaseSideEffectHandlerTest() {
                         id = accountId,
                         name = "Test",
                         color = expectedColor,
-                        avatar = Avatar.Monogram(
+                        avatar = Avatar.Initials(
                             accountId = accountId,
                             value = "T",
                         ),
@@ -489,7 +489,7 @@ class LoadFolderInformationSideEffectTest : BaseSideEffectHandlerTest() {
             id = accountId,
             name = "Test $accountId",
             color = color.toArgb(),
-            avatar = Avatar.Monogram(
+            avatar = Avatar.Initials(
                 accountId = accountId,
                 value = "T",
             ),

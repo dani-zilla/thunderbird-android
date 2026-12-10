@@ -41,7 +41,7 @@ fun Avatar(
 ) {
     val surfaceContainerColor = color.toSurfaceContainer(alpha = AVATAR_ALPHA)
     val backgroundColor = remember(avatar, color, surfaceContainerColor) {
-        if (avatar is Avatar.Monogram) surfaceContainerColor else color
+        if (avatar is Avatar.Initials) surfaceContainerColor else color
     }
 
     Box(
@@ -55,9 +55,9 @@ fun Avatar(
             onClick = onClick,
         ) {
             when (avatar) {
-                is Avatar.Monogram -> {
-                    AvatarMonogram(
-                        monogram = avatar.value,
+                is Avatar.Initials -> {
+                    AvatarInitials(
+                        initials = avatar.value,
                         color = color,
                         size = size,
                     )

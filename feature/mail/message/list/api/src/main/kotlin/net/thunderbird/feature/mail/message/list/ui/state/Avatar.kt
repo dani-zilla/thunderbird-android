@@ -11,7 +11,7 @@ sealed interface Avatar {
     /**
      * Represents a text-based avatar, typically composed of the sender's initials.
      *
-     * @param value The string to be displayed in the monogram, e.g., "JO" for "John Doe".
+     * @param value The string to be displayed in the initials, e.g., "JO" for "John Doe".
      */
     data class Initials(val value: String) : Avatar
 

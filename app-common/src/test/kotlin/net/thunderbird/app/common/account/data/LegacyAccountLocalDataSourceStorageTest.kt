@@ -140,8 +140,8 @@ class LegacyAccountLocalDataSourceStorageTest : RobolectricTest() {
                     color = -1,
                     avatar = AvatarDto(
                         accountId = id,
-                        avatarType = AvatarTypeDto.MONOGRAM,
-                        avatarMonogram = "AC",
+                        avatarType = AvatarTypeDto.INITIALS,
+                        avatarInitials = "AC",
                         avatarImageUri = null,
                         avatarIconName = null,
                     ),

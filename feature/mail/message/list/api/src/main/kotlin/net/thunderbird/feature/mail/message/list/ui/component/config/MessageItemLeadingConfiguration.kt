@@ -21,7 +21,7 @@ import net.thunderbird.feature.mail.message.list.ui.state.Avatar
  * ```
  *
  * @property badgeStyle The style of the badge indicating message status (e.g., unread, new).
- * @property avatar The visual representation of the sender, such as an image, monogram, or icon.
+ * @property avatar The visual representation of the sender, such as an image, initials, or icon.
  * @property avatarColor The background or tint color applied to the avatar.
  * @see MessageItemConfiguration
  * @see MessageBadgeStyle

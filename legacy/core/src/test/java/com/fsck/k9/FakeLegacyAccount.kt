@@ -27,8 +27,8 @@ object FakeLegacyAccount {
             color = -1,
             avatar = AvatarDto(
                 accountId = ACCOUNT_ID,
-                avatarType = AvatarTypeDto.MONOGRAM,
-                avatarMonogram = "FA",
+                avatarType = AvatarTypeDto.INITIALS,
+                avatarInitials = "FA",
                 avatarImageUri = null,
                 avatarIconName = null,
             ),

@@ -62,7 +62,7 @@ class ReadingMailSettingsViewModelTest {
             avatar = AvatarDto(
                 accountId = accountId,
                 avatarType = AvatarTypeDto.ICON,
-                avatarMonogram = null,
+                avatarInitials = null,
                 avatarImageUri = null,
                 avatarIconName = "star",
             ),

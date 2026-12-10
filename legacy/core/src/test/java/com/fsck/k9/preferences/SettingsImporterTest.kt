@@ -475,8 +475,8 @@ class SettingsImporterTest : K9RobolectricTest() {
             assertThat(results.importedAccounts).hasSize(1)
 
             val account = importedAccount(results)
-            assertThat(account.profile.avatar.avatarType).isEqualTo(AvatarTypeDto.MONOGRAM)
-            assertThat(account.profile.avatar.avatarMonogram).isEqualTo("AB")
+            assertThat(account.profile.avatar.avatarType).isEqualTo(AvatarTypeDto.INITIALS)
+            assertThat(account.profile.avatar.avatarInitials).isEqualTo("AB")
             assertThat(account.profile.avatar.avatarImageUri).isEqualTo(null)
         }
 

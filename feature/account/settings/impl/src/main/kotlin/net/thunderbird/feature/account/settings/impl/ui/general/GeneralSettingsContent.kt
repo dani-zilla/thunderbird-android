@@ -59,7 +59,7 @@ private fun handleSettingChange(
 private fun handleTextChange(accountId: AccountId, setting: SettingValue.Text, onEvent: (Event) -> Unit) {
     when (setting.id) {
         GeneralSettingId.NAME -> onEvent(Event.OnNameChange(setting.value))
-        GeneralSettingId.AVATAR_MONOGRAM -> onEvent(Event.OnAvatarChange(Avatar.Monogram(accountId, setting.value)))
+        GeneralSettingId.AVATAR_INITIALS -> onEvent(Event.OnAvatarChange(Avatar.Initials(accountId, setting.value)))
         else -> Unit
     }
 }

@@ -440,7 +440,7 @@ class MessageListAdapterTest : RobolectricTest() {
             appearance = { appearance },
             themeProvider = FakeFeatureThemeProvider(),
             featureFlagProvider = FakeFeatureFlagProvider(),
-            avatarMonogramCreator = mock(),
+            avatarInitialsCreator = mock(),
             contactRepository = mock(),
             formatDate = { "12:34" },
         )
@@ -518,8 +518,8 @@ class MessageListAdapterTest : RobolectricTest() {
             color = 0xFF00FF,
             avatar = AvatarDto(
                 accountId = SOME_ACCOUNT_ID,
-                avatarType = AvatarTypeDto.MONOGRAM,
-                avatarMonogram = "ab",
+                avatarType = AvatarTypeDto.INITIALS,
+                avatarInitials = "ab",
                 avatarImageUri = null,
                 avatarIconName = null,
             ),

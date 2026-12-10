@@ -25,7 +25,7 @@ import net.thunderbird.feature.mail.message.list.ui.state.MessageItemUi
 private class ReadMessageItemPrevParamCol : CollectionPreviewParameterProvider<MessageItemPrevParams>(
     collection = listOf(
         MessageItemPrevParams(
-            previewName = "Single sender with monogram",
+            previewName = "Single sender with initials",
             sender = "Cynthia Alvarez",
             subject = "Laptop not booting after Windows update",
             excerpt = LoremIpsum(words = 20).values.joinToString(),
@@ -62,7 +62,7 @@ private class ReadMessageItemPrevParamCol : CollectionPreviewParameterProvider<M
             maxExcerptLines = 0,
         ),
         MessageItemPrevParams(
-            previewName = "Subject first red monogram",
+            previewName = "Subject first red initials",
             sender = "Sender Name",
             subject = "The subject",
             excerpt = LoremIpsum(words = 3).values.joinToString(),
